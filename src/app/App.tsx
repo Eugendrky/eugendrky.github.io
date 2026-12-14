@@ -439,7 +439,7 @@ export default function App() {
               { logo: barkinwoodLogo, alt: "Barkinwood" },
               { logo: villacarteGroupLogo, alt: "Villacarte Group", zoom: true },
             ].map((company, i) => (
-              <div key={i} className="group flex items-center justify-center h-32 sm:h-40 p-4 rounded-2xl border border-black/10 bg-white hover:border-lime-400 transition-colors">
+              <div key={i} className="group flex items-center justify-center h-32 sm:h-40 p-4 overflow-hidden rounded-2xl border border-black/10 bg-white hover:border-lime-400 transition-colors">
                 <ImageWithFallback
                   src={company.logo}
                   alt={company.alt}
