@@ -18,13 +18,14 @@ import tochnoLogo from 'figma:asset/de6a3151e9036305e43c49f5860347cdfd00462e.png
 import rybakovPlayschoolLogo from 'figma:asset/a4a1d670e6ab4fa2c84630f483f433169a181972.png';
 import cvetuikiLogo from 'figma:asset/40f174320cb80cf4bde3c6f050bb79fab9a44f26.png';
 import barkinwoodLogo from 'figma:asset/63e60a11170b79d10e84bd8d5d108cb152f24247.png';
+import villacarteGroupLogo from '../imports/big_48eae3194e45fd24eb34b4047d25d84c.png';
 
 const telegramLink = "https://t.me/eugendrky?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%B8%D0%BD%D0%B3%D1%83!";
 const strategicLink = "https://t.me/eugendrky?text=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%B5%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80";
 
 /* Единая ширина контента и отступы для всех секций */
-const WRAP = "max-w-7xl mx-auto";
-const SECTION_PAD = "py-20 sm:py-28 px-6 sm:px-10 lg:px-16";
+const WRAP = "w-full relative z-10";
+const SECTION_PAD = "relative overflow-hidden grain py-20 sm:py-28 px-6 sm:px-10 lg:px-16";
 
 function BtnLime({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
@@ -42,19 +43,63 @@ function BtnLime({ href, children, className = "" }: { href: string; children: R
 /* Надзаголовок — светлый фон */
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-3 mb-6">
-      <div className="w-8 h-0.5 bg-lime-400 flex-shrink-0"></div>
-      <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-500">{children}</span>
+    <span className="inline-block mb-6 px-4 py-1.5 rounded-full border border-black/20 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-gray-600">
+      {children}
+    </span>
+  );
+}
+
+/* Надзаголовок — тёмный фон: салатовая плашка */
+function EyebrowDark({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-block mb-6 px-4 py-1.5 rounded-lg bg-lime-400 text-black -rotate-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">
+      {children}
+    </span>
+  );
+}
+
+/* Фоновые декоры: свечение, кольцо, дуга */
+function Decor({ variant }: { variant: "glow" | "ring" | "arcs" | "glowL" }) {
+  return (
+    <div aria-hidden className="absolute inset-0 pointer-events-none overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]">
+      {variant === "glow" && (
+        <>
+          <div className="blob w-[620px] h-[620px] -top-40 -right-40" />
+          <div className="blob w-[520px] h-[520px] bottom-[-200px] -left-48 opacity-70" />
+        </>
+      )}
+      {variant === "glowL" && (
+        <>
+          <div className="blob w-[560px] h-[560px] top-10 -left-56 opacity-80" />
+          <div className="blob w-[460px] h-[460px] -bottom-48 right-0 opacity-60" />
+        </>
+      )}
+      {variant === "ring" && (
+        <>
+          <div className="blob w-[520px] h-[520px] -top-40 left-1/4 opacity-50" />
+          <div className="ring-lime w-[420px] h-[420px] -right-40 -top-24 opacity-40" />
+        </>
+      )}
+      {variant === "arcs" && (
+        <>
+          <div className="arc -top-[95%]" />
+          <div className="arc -bottom-[95%]" />
+        </>
+      )}
     </div>
   );
 }
 
-/* Надзаголовок — тёмный фон */
-function EyebrowDark({ children }: { children: React.ReactNode }) {
+/* Бегущая лента, как на референсе */
+function Ribbon({ className = "", dark = true }: { className?: string; dark?: boolean }) {
+  const word = "системный маркетинг";
   return (
-    <div className="flex items-center gap-3 mb-6">
-      <div className="w-8 h-0.5 bg-lime-400 flex-shrink-0"></div>
-      <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-lime-400">{children}</span>
+    <div aria-hidden className={`absolute left-[-5%] w-[110%] py-3 whitespace-nowrap overflow-hidden pointer-events-none ${dark ? "bg-neutral-900 text-lime-400" : "bg-lime-400 text-black"} ${className}`}>
+      <span className="text-lg sm:text-xl font-medium tracking-wide">
+        {Array.from({ length: 14 }).map((_, i) => (
+          <span key={i} className="mx-6">{word}</span>
+        ))}
+      </span>
     </div>
   );
 }
@@ -69,34 +114,41 @@ const journeySteps = [
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-[#050505] text-white">
 
       {/* ─── HERO ─── */}
-      <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-white overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-lime-50 rounded-full blur-[120px] opacity-60"></div>
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gray-100 rounded-full blur-[100px] opacity-80"></div>
+      <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
+        <Decor variant="glow" />
+        <div aria-hidden className="ring-lime hidden md:block w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] right-[-100px] top-[10%] opacity-80 pointer-events-none"></div>
+        <div aria-hidden className="hidden md:block absolute right-[-100px] top-[10%] w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] z-10 pointer-events-none">
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "30%", top: "24%", transform: "rotate(-4deg)" }}>LTV</span>
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "70%", top: "26%", transform: "rotate(9deg)" }}>CJM</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "6%", top: "46%", transform: "rotate(5deg)" }}>CRM</span>
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "44%", top: "48%", transform: "rotate(-7deg)" }}>воронка</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "74%", top: "56%", transform: "rotate(4deg)" }}>лиды</span>
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "20%", top: "70%", transform: "rotate(-5deg)" }}>SEO</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
         </div>
-
         <div className={`relative z-10 ${WRAP} w-full pt-40 pb-24`}>
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-8 h-0.5 bg-lime-400 flex-shrink-0"></div>
-            <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-500">
+                  <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl">
               Внешний директор по маркетингу для бизнеса, которому нужен рост, а не эксперименты
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-black mb-0">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
             <span className="block text-lime-400">через системный</span>
             <span className="block">маркетинг</span>
           </h1>
 
-          <div className="my-10 sm:my-12 border-t border-gray-200 w-full"></div>
+          <div className="my-10 sm:my-12 border-t border-white/15 w-full"></div>
 
           <div className="flex flex-col sm:flex-row sm:items-end gap-10 sm:gap-20">
-            <p className="text-lg sm:text-xl text-gray-500 leading-relaxed max-w-lg">
+            <p className="text-lg sm:text-xl text-gray-400 leading-relaxed flex-1">
               Работал с бизнес-клубами, программами MBA и магистратуры, авторскими программами стоимостью до 5 млн ₽, маркетинговым консалтингом и частным образованием.
             </p>
             <div className="flex flex-col gap-3 flex-shrink-0">
@@ -110,15 +162,16 @@ export default function App() {
       </section>
 
       {/* ─── PROBLEM / SOLUTION ─── */}
-      <section className={`${SECTION_PAD} bg-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="glow" />
         <div className={WRAP}>
-          <Eyebrow>Зачем это нужно</Eyebrow>
+          <EyebrowDark>Зачем это нужно</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
             Ваш маркетинг не управляется -<br className="hidden sm:block" /> и вы за это платите
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            <div className="bg-black p-8 sm:p-10 lg:p-12 rounded-3xl">
+            <div className="glass p-8 sm:p-10 lg:p-12 rounded-[2rem]">
               <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">Что происходит сейчас</p>
               <div className="space-y-5">
                 {[
@@ -130,14 +183,14 @@ export default function App() {
                   "Нет человека, который отвечает за маркетинг как за функцию",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
-                    <span className="text-gray-500 text-sm font-mono mt-0.5 flex-shrink-0 w-5">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-gray-400 text-sm font-mono mt-0.5 flex-shrink-0 w-5">{String(i + 1).padStart(2, "0")}</span>
                     <p className="text-gray-300 text-base sm:text-lg leading-snug">{item}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-lime-400 p-8 sm:p-10 lg:p-12 rounded-3xl">
+            <div className="bg-lime-400 p-8 sm:p-10 lg:p-12 rounded-[2rem]">
               <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-8">Что вы получите</p>
               <div className="space-y-5">
                 {[
@@ -168,9 +221,10 @@ export default function App() {
       </section>
 
       {/* ─── ABOUT ─── */}
-      <section className={`${SECTION_PAD} bg-gray-50`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="glowL" />
         <div className={WRAP}>
-          <Eyebrow>Обо мне</Eyebrow>
+          <EyebrowDark>Обо мне</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
             С вами работает человек, а не обезличенное агентство
           </h2>
@@ -180,7 +234,7 @@ export default function App() {
               <ImageWithFallback
                 src={exampleImage}
                 alt="Евгений Дроздовский"
-                className="w-full max-w-sm sm:max-w-full mx-auto aspect-[4/5] object-cover rounded-2xl shadow-2xl"
+                className="w-full max-w-sm sm:max-w-full mx-auto aspect-[4/5] object-cover rounded-[2rem] shadow-2xl ring-1 ring-lime-400/30"
               />
             </div>
 
@@ -189,7 +243,7 @@ export default function App() {
                 Евгений Дроздовский
               </div>
 
-              <div className="space-y-5 text-base sm:text-lg text-gray-600 leading-relaxed">
+              <div className="space-y-5 text-base sm:text-lg text-gray-300 leading-relaxed">
                 <p>Более 10 лет практического опыта в управлении маркетингом.</p>
                 <p>С 2024 г. - Директор по маркетингу Глобального университета Рыбакова.</p>
                 <p>С 2019 по 2023 г. - Руководил маркетингом премиальных бизнес-клубов «Атланты» и Club500.</p>
@@ -198,7 +252,7 @@ export default function App() {
                 <p>Выстраивал маркетинговые бизнес-процессы с нуля до масштабирования системы.</p>
                 <p>Выпускник экономического университета ASEM, специальность - Маркетинг. Членство в EUA.</p>
 
-                <div className="bg-black text-white p-6 rounded-2xl border-l-4 border-lime-400 mt-6">
+                <div className="glass text-white p-6 rounded-2xl mt-6">
                   <p className="text-base sm:text-lg font-medium">
                     Мой подход: опыт + AI = результат быстрее и дешевле, чем у классических агентств.
                   </p>
@@ -216,14 +270,15 @@ export default function App() {
       </section>
 
       {/* ─── PROJECTS ─── */}
-      <section className={`${SECTION_PAD} bg-white`}>
+      <section className={`${SECTION_PAD} bg-lime-400 text-black pb-48 sm:pb-56`}>
+        <div aria-hidden className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full border-[70px] border-black/10 pointer-events-none"></div>
         <div className={WRAP}>
-          <Eyebrow>Специализация</Eyebrow>
+          <span className="inline-block mb-6 px-4 py-1.5 rounded-lg bg-black text-lime-400 -rotate-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">Специализация</span>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
             С какими проектами работаю
           </h2>
 
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-black/15">
             {[
               { n: "01", title: "Бизнес-клубы", note: "членство, мероприятия, комьюнити" },
               { n: "02", title: "MBA, EMBA, магистратура", note: "образовательные программы с высоким чеком" },
@@ -236,46 +291,49 @@ export default function App() {
                 key={item.n}
                 className="group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-8 py-6 sm:py-7 hover:pl-2 transition-all duration-200"
               >
-                <span className="text-sm text-gray-300 font-mono flex-shrink-0 w-8">{item.n}</span>
-                <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-black group-hover:text-lime-500 transition-colors duration-200 flex-1">
+                <span className="text-sm text-black/40 font-mono flex-shrink-0 w-8">{item.n}</span>
+                <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-black group-hover:text-white transition-colors duration-200 flex-1">
                   {item.title}
                 </span>
-                <span className="text-base text-gray-400 sm:text-right">{item.note}</span>
+                <span className="text-base text-black/60 sm:text-right">{item.note}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 pt-10 border-t border-gray-100 max-w-3xl">
-            <p className="text-lg sm:text-xl text-gray-500 leading-relaxed">
+          <div className="mt-14 pt-10 border-t border-black/15">
+            <p className="text-lg sm:text-xl text-black/70 leading-relaxed">
               Несмотря на разные рынки, все эти проекты объединяет одно - сложный продукт, длинный цикл сделки и необходимость выстраивать доверие клиента до покупки.
             </p>
           </div>
         </div>
+        <Ribbon className="bottom-24 sm:bottom-28 -rotate-3" />
+        <Ribbon className="bottom-6 rotate-2 opacity-90" />
       </section>
 
       {/* ─── WHAT UNITES MY EXPERIENCE + CUSTOMER JOURNEY ─── */}
-      <section className={`${SECTION_PAD} bg-black text-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="ring" />
         <div className={WRAP}>
           <EyebrowDark>Что объединяет мой опыт</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
             Не просто привожу лидов -<br className="hidden sm:block" /> строю маркетинговую систему
           </h2>
-          <p className="text-lg sm:text-xl text-gray-400 max-w-xl mb-14 sm:mb-20">
+          <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
             Моя работа редко ограничивается рекламой. Обычно я отвечаю за весь путь клиента:
           </p>
 
           {/* Customer Journey */}
           <div className="mb-16 sm:mb-20 overflow-x-auto pb-4">
-            <div className="flex items-start gap-0 min-w-max">
+            <div className="flex items-start gap-0 w-full min-w-[820px]">
               {journeySteps.map((step, i) => (
-                <div key={i} className="flex items-center">
-                  <div className="flex flex-col items-center" style={{ width: 148 }}>
+                <div key={i} className={`flex items-center ${i < journeySteps.length - 1 ? "flex-1" : ""}`}>
+                  <div className="flex flex-col items-center flex-shrink-0" style={{ width: 148 }}>
                     <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-base flex-shrink-0 mb-4 ${
                       i === 0
                         ? "bg-white text-black"
                         : i === journeySteps.length - 1
                         ? "bg-lime-400 text-black"
-                        : "bg-gray-800 text-white border border-gray-600"
+                        : "glass text-white"
                     }`}>
                       {i === 0 ? "A" : i === journeySteps.length - 1 ? "B" : String(i)}
                     </div>
@@ -283,7 +341,7 @@ export default function App() {
                     <p className="text-sm text-gray-400 text-center leading-snug px-1">{step.sub}</p>
                   </div>
                   {i < journeySteps.length - 1 && (
-                    <div className="flex items-center flex-shrink-0 relative" style={{ width: 52, marginTop: -50 }}>
+                    <div className="flex items-center flex-1 relative" style={{ marginTop: -50 }}>
                       <div className="h-px bg-gradient-to-r from-gray-600 to-gray-500 w-full"></div>
                       <svg className="w-4 h-4 text-gray-500 absolute right-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -299,7 +357,7 @@ export default function App() {
           </div>
 
           {/* Zones */}
-          <div className="border border-gray-800 rounded-3xl p-8 sm:p-10 lg:p-12">
+          <div className="glass rounded-[2rem] p-8 sm:p-10 lg:p-12">
             <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">Зоны ответственности</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {[
@@ -314,7 +372,7 @@ export default function App() {
                 "Команда",
                 "Подрядчики",
               ].map((item, i) => (
-                <div key={i} className="bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 hover:border-lime-400/40 hover:bg-gray-800 transition-all duration-200">
+                <div key={i} className="bg-white/5 border border-white/10 rounded-full px-4 py-3 hover:border-lime-400/40 hover:bg-gray-800 transition-all duration-200">
                   <span className="text-base text-gray-300 leading-snug">{item}</span>
                 </div>
               ))}
@@ -324,13 +382,14 @@ export default function App() {
       </section>
 
       {/* ─── SERVICES ─── */}
-      <section className={`${SECTION_PAD} bg-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="glow" />
         <div className={WRAP}>
-          <Eyebrow>Что я делаю</Eyebrow>
+          <EyebrowDark>Что я делаю</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Услуги</h2>
 
-          <div className="max-w-5xl">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-0 mb-10">
+          <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12 lg:grid-cols-3">
               {[
                 "Разработка маркетинговой стратегии",
                 "Воронка прогрева по пути клиента",
@@ -347,9 +406,9 @@ export default function App() {
                 "Брендбук, дизайн, презентации, визуал",
                 "Аналитика рекламных источников",
               ].map((service, i) => (
-                <div key={i} className="flex items-center gap-3 py-4 border-b border-gray-100">
+                <div key={i} className="glass flex items-center gap-3 px-5 py-4 rounded-full">
                   <div className="w-1.5 h-1.5 bg-lime-400 rounded-full flex-shrink-0"></div>
-                  <span className="text-base sm:text-lg text-gray-700">{service}</span>
+                  <span className="text-base sm:text-lg text-gray-200">{service}</span>
                 </div>
               ))}
             </div>
@@ -362,14 +421,14 @@ export default function App() {
       </section>
 
       {/* ─── COMPANIES ─── */}
-      <section className={`${SECTION_PAD} bg-gray-50`}>
-        <div className={WRAP}>
+      <section className={`${SECTION_PAD} bg-[#050505]`}>
+        <div className={`${WRAP} bg-white text-black rounded-[2rem] p-8 sm:p-12 lg:p-14`}>
           <Eyebrow>Опыт</Eyebrow>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Компании, где я работал</h2>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-8 sm:gap-12 lg:gap-16">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {[
-              { logo: globalUniversityLogo, alt: "Global University by Rybakov" },
+              { logo: globalUniversityLogo, alt: "Global University by Rybakov", zoom: true },
               { logo: club500Logo, alt: "Club 500" },
               { logo: atlantyLogo, alt: "Атланты" },
               { logo: mriyaLogo, alt: "MRIYA Resort & Spa" },
@@ -378,12 +437,13 @@ export default function App() {
               { logo: rybakovPlayschoolLogo, alt: "Rybakov Playschool" },
               { logo: cvetuikiLogo, alt: "Цветники.ру" },
               { logo: barkinwoodLogo, alt: "Barkinwood" },
+              { logo: villacarteGroupLogo, alt: "Villacarte Group", zoom: true },
             ].map((company, i) => (
-              <div key={i} className="group flex items-center justify-center">
+              <div key={i} className="group flex items-center justify-center h-32 sm:h-40 p-4 rounded-2xl border border-black/10 bg-white hover:border-lime-400 transition-colors">
                 <ImageWithFallback
                   src={company.logo}
                   alt={company.alt}
-                  className="max-w-full max-h-48 sm:max-h-64 lg:max-h-80 w-auto h-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 hover:scale-110"
+                  className={`w-full h-full object-contain grayscale ${"zoom" in company && company.zoom ? "scale-[1.7]" : ""} group-hover:grayscale-0 transition-all duration-300`}
                 />
               </div>
             ))}
@@ -392,9 +452,10 @@ export default function App() {
       </section>
 
       {/* ─── CASES ─── */}
-      <section className={`${SECTION_PAD} bg-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="ring" />
         <div className={WRAP}>
-          <Eyebrow>Портфолио</Eyebrow>
+          <EyebrowDark>Портфолио</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Кейсы</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -420,16 +481,16 @@ export default function App() {
                 link: "https://buildin.ai/share/dfc29daa-c73e-4f07-a1f4-29f9be275445?code=ETH9QT",
               },
             ].map((item, i) => (
-              <div key={i} className="group border border-gray-200 rounded-3xl p-8 sm:p-10 hover:border-lime-400/50 hover:shadow-xl transition-all duration-300">
-                <span className="text-sm text-gray-300 font-mono">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight mt-3 mb-6">
+              <div key={i} className="group glass rounded-[2rem] p-8 sm:p-10">
+                <span className="text-sm text-gray-500 font-mono">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-xl sm:text-2xl font-bold text-white leading-tight mt-3 mb-6">
                   {item.title}
                 </h3>
                 <a
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-base font-semibold text-black border-b-2 border-lime-400 pb-0.5 hover:text-lime-600 transition-colors duration-200"
+                  className="inline-flex items-center gap-2 text-base font-semibold text-white border-b-2 border-lime-400 pb-0.5 hover:text-lime-400 transition-colors duration-200"
                 >
                   Изучить кейс
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -443,7 +504,8 @@ export default function App() {
       </section>
 
       {/* ─── PARTNERS ─── */}
-      <section className={`${SECTION_PAD} bg-black text-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="arcs" />
         <div className={WRAP}>
           <EyebrowDark>Партнерство</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
@@ -462,11 +524,11 @@ export default function App() {
               { logo: sberUniversityLogo, alt: "СБЕР УНИВЕРСИТЕТ" },
             ].map((partner, i) => (
               <div key={i} className="group">
-                <div className="bg-white p-6 sm:p-8 rounded-2xl transition-all duration-300 hover:scale-105 flex items-center justify-center min-h-[100px] sm:min-h-[120px]">
+                <div className="bg-white p-6 sm:p-8 rounded-2xl transition-all duration-300 hover:scale-105 flex items-center justify-center min-h-[150px] sm:min-h-[200px]">
                   <ImageWithFallback
                     src={partner.logo}
                     alt={partner.alt}
-                    className="max-w-full max-h-10 sm:max-h-14 w-auto h-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                    className="w-full max-h-20 sm:max-h-28 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
                   />
                 </div>
               </div>
@@ -476,17 +538,18 @@ export default function App() {
       </section>
 
       {/* ─── SYSTEM BUILDING ─── */}
-      <section className={`${SECTION_PAD} bg-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="glowL" />
         <div className={WRAP}>
-          <Eyebrow>Формат работы</Eyebrow>
+          <EyebrowDark>Формат работы</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
             Собираю маркетинг в систему <span className="text-lime-400">за 3 месяца</span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-500 mb-14 sm:mb-20">
+          <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
             Дальше вы можете вести его сами внутри команды
           </p>
 
-          <div className="bg-black rounded-3xl p-8 sm:p-10 lg:p-12">
+          <div className="glass rounded-[2rem] p-8 sm:p-10 lg:p-12">
             <p className="text-lg sm:text-xl text-gray-300 mb-10">
               Мы с командой заходим, наводим порядок и выстраиваем всё, что должно работать в маркетинге:
             </p>
@@ -524,9 +587,10 @@ export default function App() {
       </section>
 
       {/* ─── RESULTS ─── */}
-      <section className={`${SECTION_PAD} bg-gray-50`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="glow" />
         <div className={WRAP}>
-          <Eyebrow>Кейсы</Eyebrow>
+          <EyebrowDark>Кейсы</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Результаты для бизнеса</h2>
 
           <div className="grid gap-6 sm:gap-8">
@@ -565,33 +629,33 @@ export default function App() {
                 result: "Цикл сделки сократился, CAC снизился, ROMI вырос. Маркетинг и продажи работают как единый механизм.",
               },
             ].map((cs, i) => (
-              <div key={i} className="bg-white border border-gray-200 hover:border-lime-400/40 rounded-3xl p-8 lg:p-12 transition-all duration-300 hover:shadow-xl">
+              <div key={i} className="glass rounded-[2rem] p-8 lg:p-12">
                 <div className="flex items-center gap-4 mb-8">
                   <div className="w-10 h-10 bg-lime-400 rounded-xl flex items-center justify-center text-black font-bold">
                     {i + 1}
                   </div>
-                  <h3 className="text-2xl lg:text-3xl font-bold text-gray-900">{cs.title}</h3>
+                  <h3 className="text-2xl lg:text-3xl font-bold text-white">{cs.title}</h3>
                 </div>
 
                 <div className="grid lg:grid-cols-3 gap-8">
                   <div>
                     <p className="text-sm font-semibold uppercase tracking-[0.12em] text-red-400 mb-3">Проблема</p>
-                    <p className="text-base text-gray-600 leading-relaxed">{cs.problem}</p>
+                    <p className="text-base text-gray-300 leading-relaxed">{cs.problem}</p>
                   </div>
                   <div>
                     <p className="text-sm font-semibold uppercase tracking-[0.12em] text-gray-400 mb-3">Что я сделал</p>
                     <ul className="space-y-2">
                       {cs.actions.map((a, ai) => (
-                        <li key={ai} className="flex items-start gap-2 text-base text-gray-600">
+                        <li key={ai} className="flex items-start gap-2 text-base text-gray-300">
                           <div className="w-1.5 h-1.5 bg-lime-400 rounded-full mt-2 flex-shrink-0"></div>
                           {a}
                         </li>
                       ))}
                     </ul>
                   </div>
-                  <div className="bg-lime-50 rounded-2xl p-5 border-l-4 border-lime-400">
-                    <p className="text-sm font-semibold uppercase tracking-[0.12em] text-lime-700 mb-3">Результат</p>
-                    <p className="text-base text-lime-800 leading-relaxed">{cs.result}</p>
+                  <div className="bg-lime-400/10 rounded-2xl p-5 border-l-4 border-lime-400">
+                    <p className="text-sm font-semibold uppercase tracking-[0.12em] text-lime-400 mb-3">Результат</p>
+                    <p className="text-base text-lime-100 leading-relaxed">{cs.result}</p>
                   </div>
                 </div>
               </div>
@@ -607,9 +671,10 @@ export default function App() {
       </section>
 
       {/* ─── CONTENT ─── */}
-      <section className={`${SECTION_PAD} bg-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="ring" />
         <div className={WRAP}>
-          <Eyebrow>Контент</Eyebrow>
+          <EyebrowDark>Контент</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Эфиры и мастер-классы</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -646,7 +711,7 @@ export default function App() {
               },
             ].map((content, i) => (
               <div key={i} className="group">
-                <div className="bg-white rounded-3xl border border-gray-200 hover:border-lime-400/50 transition-all duration-300 hover:shadow-xl overflow-hidden h-full flex flex-col">
+                <div className="glass rounded-[2rem] overflow-hidden h-full flex flex-col">
                   <div className="relative aspect-video overflow-hidden">
                     <ImageWithFallback
                       src={content.preview}
@@ -670,7 +735,7 @@ export default function App() {
                   </div>
 
                   <div className="p-5 sm:p-6 flex-1 flex flex-col">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-4 leading-snug flex-1">
+                    <h3 className="text-base sm:text-lg font-bold text-white mb-4 leading-snug flex-1">
                       {content.title}
                     </h3>
                     <a
@@ -688,18 +753,21 @@ export default function App() {
                 </div>
               </div>
             ))}
+            <div className="glass rounded-[2rem] p-8 flex flex-col justify-center items-start gap-6 bg-black/40">
+              <p className="text-xl sm:text-2xl font-bold text-white leading-snug">Хотите разобрать ваш проект лично?</p>
+              <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
+                Обсудить сотрудничество
+              </BtnLime>
+            </div>
           </div>
 
-          <div className="mt-12">
-            <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
-              Обсудить сотрудничество
-            </BtnLime>
-          </div>
         </div>
       </section>
 
       {/* ─── STRATEGIC SESSION ─── */}
-      <section className={`${SECTION_PAD} bg-black text-white`}>
+      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+        <Decor variant="arcs" />
+        <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Первый шаг</EyebrowDark>
           <p className="text-xl sm:text-2xl text-gray-400 mb-4">Не обязательно сразу передавать маркетинг целиком.</p>
@@ -728,7 +796,7 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <div className="border border-gray-800 rounded-2xl p-8">
+            <div className="glass rounded-[2rem] p-8">
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
                 После встречи вы получите понятный план дальнейших шагов - независимо от того, продолжим ли сотрудничество.
               </p>
@@ -748,7 +816,7 @@ export default function App() {
       </section>
 
       {/* ─── FOOTER ─── */}
-      <footer className={`py-14 px-6 sm:px-10 lg:px-16 bg-black border-t border-gray-900 text-white`}>
+      <footer className={`py-14 px-6 sm:px-10 lg:px-16 bg-[#050505] border-t border-lime-400/30 text-white`}>
         <div className={`${WRAP} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6`}>
           <div>
             <p className="font-bold text-xl">Евгений Дроздовский</p>
