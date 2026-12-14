@@ -30,7 +30,7 @@ function figmaAssetPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: '/figma_make_portfolio_site/',
+  base: './',
   plugins: [
     figmaAssetPlugin(),
     react(),
