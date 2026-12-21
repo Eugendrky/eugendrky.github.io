@@ -243,8 +243,8 @@ export default function App() {
               </div>
 
               <div className="space-y-5 text-base sm:text-lg text-gray-300 leading-relaxed">
-                <p>Больше 10 лет руковожу маркетингом.</p>
-                <p>С 2024 года работаю директором по маркетингу Глобального университета Рыбакова.</p>
+                <p>Больше 11 лет руковожу маркетингом.</p>
+                <p>С 2024 по 2025 год работал директором по маркетингу Глобального университета Рыбакова и МФТИ.</p>
                 <p>С 2019 по 2023 год руководил маркетингом бизнес-клубов «Атланты» и Club500.</p>
                 <p>Работал в образовательных проектах, медицине, B2B и рекламных агентствах.</p>
                 <p>Руководил командами из 15 и более специалистов разных направлений.</p>
@@ -760,6 +760,32 @@ export default function App() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <section id="materials" aria-labelledby="materials-title" className={`${SECTION_PAD} bg-white text-black`}>
+        <div className={WRAP}>
+          <h2 id="materials-title" className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-10 sm:mb-14">Полезные материалы</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            {[
+              { title: "Шаблон для отслеживания показателей рекламы", format: "Excel", href: "https://drive.google.com/drive/folders/15MZBlJCQ_QajeKujvZ3aKGiun37Ee7TV?usp=sharing" },
+              { title: "27 сервисов для SMM-специалистов", format: "PDF", href: "https://drive.google.com/file/d/1VnQG--UGG92DHmYZ_P3iK4KmdM1xrgUW/view?usp=sharing" },
+              { title: "6 способов привлечь клиентов без бюджета на маркетинг", format: "PDF", href: "https://drive.google.com/file/d/19OWW2djVcTFE55CS5UYzXx6wMKxp3RHH/view?usp=share_link" },
+              { title: "10 вещей, которые портят ваш маркетинг", format: "PDF", href: "https://drive.google.com/file/d/1x9O7YcGGiq-hUUeB68oD9NRryVbpEZpg/view?usp=share_link" },
+            ].map(({ title, format, href }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+                className="group flex flex-col items-start gap-6 rounded-[2rem] border border-black/15 bg-neutral-50 p-6 sm:p-8 transition-colors hover:border-lime-500 focus-visible:outline-2 focus-visible:outline-black">
+                <span className="rounded-full bg-black text-white text-sm font-medium px-3 py-1">{format}</span>
+                <h3 className="text-xl sm:text-2xl font-bold leading-tight flex-1">{title}</h3>
+                <span className="inline-flex items-center gap-3 text-sm font-semibold">
+                  <span className="flex items-center justify-center w-9 h-9 rounded-full bg-lime-400 transition-transform group-hover:scale-110" aria-hidden="true">
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 19 19 5M6 5h13v13" /></svg>
+                  </span>
+                  {format === "Excel" ? "Открыть папку с шаблоном" : "Открыть PDF"}
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
