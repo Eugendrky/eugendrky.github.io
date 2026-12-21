@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
 import exampleImage from 'figma:asset/8612abf24941998004b1982e52ef3ce3e1d7c96e.png';
 import demisGroupLogo from 'figma:asset/9ef30cbbb36527171096a315b3d8fa3debe92fe4.png';
@@ -111,10 +112,32 @@ const journeySteps = [
   { label: "Удержание", sub: "LTV, повторные продажи" },
 ];
 
+function ScrollMenu() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 120);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  return (
+    <nav aria-label="Разделы сайта" className={`fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-max p-2 flex flex-col md:flex-row items-stretch md:items-center gap-1 md:gap-5 rounded-3xl md:rounded-full border border-white/15 bg-neutral-950/95 backdrop-blur-xl shadow-xl motion-safe:transition-transform duration-300 ${visible ? "translate-y-0" : "invisible -translate-y-[150%]"}`}>
+      <div className="flex items-center justify-evenly md:gap-3 md:pl-3 text-sm font-medium">
+        <a className="px-2 py-2 hover:text-lime-400" href="#specialization">Специализация</a>
+        <a className="px-2 py-2 hover:text-lime-400" href="#services">Услуги</a>
+        <a className="px-2 py-2 hover:text-lime-400" href="#cases">Кейсы</a>
+      </div>
+      <a href="#strategy" className="rounded-full bg-lime-400 hover:bg-lime-300 text-black font-semibold text-center text-sm px-3 md:px-5 py-3">Записаться на стратегический разбор</a>
+    </nav>
+  );
+}
+
 export default function App() {
   return (
     <div className="min-h-screen bg-[#050505] text-white [overflow-wrap:anywhere]">
 
+      <ScrollMenu />
       {/* ─── HERO ─── */}
       <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
         <Decor variant="glow" />
@@ -267,7 +290,7 @@ export default function App() {
       </section>
 
       {/* ─── PROJECTS ─── */}
-      <section className={`${SECTION_PAD} bg-lime-400 text-black pb-48 sm:pb-56`}>
+      <section id="specialization" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-lime-400 text-black pb-48 sm:pb-56`}>
         <div aria-hidden className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full border-[70px] border-black/10 pointer-events-none"></div>
         <div className={WRAP}>
           <span className="inline-block mb-6 px-4 py-1.5 rounded-lg bg-black text-lime-400 -rotate-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">Специализация</span>
@@ -385,34 +408,27 @@ export default function App() {
       </section>
 
       {/* ─── SERVICES ─── */}
-      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+      <section id="services" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Что я делаю</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Услуги</h2>
 
           <div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12 lg:grid-cols-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
               {[
-                "Разработка маркетинговой стратегии",
-                "Серия писем, вебинаров и других материалов для потенциальных клиентов",
-                "Коммуникационная стратегия",
-                "План работы с контентом",
-                "Привлечение заявок",
-                "Вывод нового продукта на рынок",
-                "Работа с воронкой продаж",
-                "Менторство",
-                "Личное наставничество",
-                "Консультации по маркетингу и бизнесу",
-                "Разработка сайта",
-                "Разработка SEO-блога",
-                "Разработка брендбука, дизайн и оформление презентаций",
-                "Оценка эффективности рекламных каналов",
-              ].map((service, i) => (
-                <div key={i} className="glass flex items-center gap-3 px-5 py-4 rounded-full">
-                  <div className="w-1.5 h-1.5 bg-lime-400 rounded-full flex-shrink-0"></div>
-                  <span className="text-base sm:text-lg text-gray-200">{service}</span>
-                </div>
+                ["Вывести продукт на рынок", "Определяю, кому продавать продукт и как объяснить его ценность. Разрабатываю стратегию маркетинга и план запуска."],
+                ["Привлечь больше заявок", "Сравниваю рекламные каналы по стоимости заявки и привлечённого клиента. На основе этих данных выбираю каналы и распределяю бюджет."],
+                ["Довести больше заявок до продажи", "Разбираю воронку, чтобы понять, где клиенты останавливаются. Планирую серию писем и вебинаров с ответами на вопросы перед покупкой."],
+                ["Получать клиентов из поиска", "Разрабатываю сайт и блог, подбираю темы под поисковые запросы клиентов и составляю план публикаций."],
+                ["Подготовить материалы для продаж", "Определяю, как рассказывать о продукте на сайте и на встречах. Разрабатываю брендбук, дизайн и презентации для отдела продаж."],
+                ["Принять решение по маркетингу", "На консультации разбираю вашу бизнес-задачу и предлагаю план действий. В формате личного наставничества помогаю внедрить решения и оценить результат."],
+              ].map(([task, description], i) => (
+                <article key={task} className="glass rounded-[2rem] p-6 sm:p-8">
+                  <span aria-hidden="true" className="font-mono text-lime-400 text-sm">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="text-xl sm:text-2xl font-bold leading-tight mt-4 mb-3">{task}</h3>
+                  <p className="text-base sm:text-lg text-gray-300 leading-relaxed">{description}</p>
+                </article>
               ))}
             </div>
 
@@ -455,7 +471,7 @@ export default function App() {
       </section>
 
       {/* ─── CASES ─── */}
-      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+      <section id="cases" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="ring" />
         <div className={WRAP}>
           <EyebrowDark>Портфолио</EyebrowDark>
@@ -794,7 +810,7 @@ export default function App() {
       </section>
 
       {/* ─── STRATEGIC SESSION ─── */}
-      <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
+      <section id="strategy" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="arcs" />
         <Decor variant="glow" />
         <div className={WRAP}>
