@@ -8,7 +8,6 @@ import skolkovoLogo from 'figma:asset/024f36a5c23e2b4ce7df59ca3d3251989ba210cf.p
 import eyLogo from 'figma:asset/e76d0c1ea3033767a2d59a6b843dbb5914eb89ff.png';
 import sfEducationLogo from 'figma:asset/0b7359de5dbfcb418ff31a8646408125910ca23b.png';
 import sberUniversityLogo from 'figma:asset/bc12fdebb14eab04e45c9cd6ab5beebdff5f8cf1.png';
-import masterclassPreviewImage from 'figma:asset/c783b88172a6ef5b9e24bfe795eec3320576a965.png';
 import club500Logo from 'figma:asset/b64ac9b61926f3af31f8a20a2b8ed589c6757f9a.png';
 import atlantyLogo from 'figma:asset/0c6d975376dd2fcf6ac4126fa20ec4c68863b1de.png';
 import mriyaLogo from 'figma:asset/89224f476f5813596b79c3c105a4993a29d56895.png';
@@ -683,45 +682,45 @@ export default function App() {
                 title: "Использование искусственного интеллекта для ускорения бизнес-процессов",
                 type: "Эфир",
                 link: "https://vkvideo.ru/video-226857484_456239054",
-                preview: "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwdGVjaG5vbG9neXxlbnwxfHx8fDE3NTc5MjA2NTd8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+                preview: "./media/ai.webp",
               },
               {
                 title: "Как собрать сильную маркетинговую команду: роли, найм и зоны ответственности",
                 type: "Мастер-класс",
                 link: "https://vkvideo.ru/video-226857484_456239044",
-                preview: masterclassPreviewImage,
+                preview: "./media/team.webp",
               },
               {
                 title: "Личный бренд в 2025 году - это не аватарка и не логотип",
                 type: "Эфир",
                 link: "https://t.me/shirmasters/1361",
-                preview: "https://images.unsplash.com/photo-1723106775073-adf0cda2acbe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwZXJzb25hbCUyMGJyYW5kaW5nJTIwYnVzaW5lc3N8ZW58MXx8fHwxNzU3OTIzMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+                preview: "./media/brand.webp",
               },
               {
                 title: "Marketing 360: контент-завод и воронки. Особенности маркетинга бизнес-клуба «Атланты»",
                 type: "Статья",
                 link: "https://vc.ru/marketing/671375-marketing-360-kontent-zavod-i-voronki-osobennosti-marketinga-biznes-kluba-atlanty?comments",
-                preview: "https://images.unsplash.com/photo-1709715357549-f2d587846ee1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYXJrZXRpbmclMjBzdHJhdGVneSUyMGJ1c2luZXNzfGVufDF8fHx8MTc1ODE4NTIzMXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+                preview: "./media/atlanty.webp",
               },
               {
                 title: "Маркетинг сообществ: инструменты и особенности продвижения",
                 type: "Статья",
                 link: "https://atlanty.ru/media/marketing-soobshchestv-instrumenty-i-osobennosti-prodvizheniya/",
-                preview: "https://images.unsplash.com/photo-1696041757950-62e2c030283b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBtYXJrZXRpbmclMjBkaWdpdGFsfGVufDF8fHx8MTc1ODE4NTI0N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+                preview: "./media/community.webp",
               },
             ].map((content, i) => (
               <div key={i} className="group">
                 <div className="glass rounded-[2rem] overflow-hidden h-full flex flex-col">
-                  <div className="relative aspect-video overflow-hidden">
+                  <a href={content.link} target="_blank" rel="noopener noreferrer" className="block relative aspect-video overflow-hidden">
                     <ImageWithFallback
                       src={content.preview}
                       alt={content.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     {content.type !== "Статья" && (
-                      <div className="absolute inset-0 bg-black/25 flex items-center justify-center group-hover:bg-black/35 transition-colors duration-300">
-                        <div className="w-14 h-14 bg-lime-400 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
-                          <svg className="w-7 h-7 text-black ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <div className="absolute inset-0 flex items-end justify-end p-4 group-hover:bg-black/10 transition-colors duration-300">
+                        <div className="w-10 h-10 bg-lime-400 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300">
+                          <svg className="w-5 h-5 text-black ml-1" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z"/>
                           </svg>
                         </div>
@@ -732,7 +731,7 @@ export default function App() {
                         {content.type}
                       </span>
                     </div>
-                  </div>
+                  </a>
 
                   <div className="p-5 sm:p-6 flex-1 flex flex-col">
                     <h3 className="text-base sm:text-lg font-bold text-white mb-4 leading-snug flex-1">
