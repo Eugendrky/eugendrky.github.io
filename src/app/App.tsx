@@ -114,22 +114,22 @@ const journeySteps = [
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="min-h-screen bg-[#050505] text-white [overflow-wrap:anywhere]">
 
       {/* ─── HERO ─── */}
       <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
         <Decor variant="glow" />
-        <div aria-hidden className="ring-lime hidden md:block w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] right-[-100px] top-[10%] opacity-80 pointer-events-none"></div>
-        <div aria-hidden className="hidden md:block absolute right-[-100px] top-[10%] w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] z-10 pointer-events-none">
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "30%", top: "24%", transform: "rotate(-4deg)" }}>LTV</span>
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "70%", top: "26%", transform: "rotate(9deg)" }}>CJM</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "6%", top: "46%", transform: "rotate(5deg)" }}>CRM</span>
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "44%", top: "48%", transform: "rotate(-7deg)" }}>воронка</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "74%", top: "56%", transform: "rotate(4deg)" }}>лиды</span>
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "20%", top: "70%", transform: "rotate(-5deg)" }}>SEO</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
+        <div aria-hidden className="ring-lime hidden xl:block w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] right-6 top-[10%] opacity-80 pointer-events-none"></div>
+        <div aria-hidden className="hidden xl:block absolute right-6 top-[10%] w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] z-10 pointer-events-none">
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "30%", top: "24%", transform: "rotate(-4deg)" }}>LTV</span>
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "70%", top: "26%", transform: "rotate(9deg)" }}>CJM</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "6%", top: "46%", transform: "rotate(5deg)" }}>CRM</span>
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "44%", top: "48%", transform: "rotate(-7deg)" }}>воронка</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "74%", top: "56%", transform: "rotate(4deg)" }}>лиды</span>
+          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "20%", top: "70%", transform: "rotate(-5deg)" }}>SEO</span>
+          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
         </div>
         <div className={`relative z-10 ${WRAP} w-full pt-40 pb-24`}>
           <div className="flex items-center gap-3 mb-8">
@@ -147,7 +147,7 @@ export default function App() {
 
           <div className="my-10 sm:my-12 border-t border-white/15 w-full"></div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end gap-10 sm:gap-20">
+          <div className="flex flex-col lg:flex-row lg:items-end gap-10 lg:gap-20">
             <p className="text-lg sm:text-xl text-gray-400 leading-relaxed flex-1">
               Работал с бизнес-клубами, программами MBA и магистратуры, авторскими программами стоимостью до 5 млн ₽, маркетинговым консалтингом и частным образованием.
             </p>
@@ -323,10 +323,10 @@ export default function App() {
           </p>
 
           {/* Customer Journey */}
-          <div className="mb-16 sm:mb-20 overflow-x-auto pb-4">
-            <div className="flex items-start gap-0 w-full min-w-[820px]">
+          <div className="mb-16 sm:mb-20 pb-4">
+            <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:gap-0 w-full">
               {journeySteps.map((step, i) => (
-                <div key={i} className={`flex items-center ${i < journeySteps.length - 1 ? "flex-1" : ""}`}>
+                <div key={i} className={`flex items-center ${i < journeySteps.length - 1 ? "lg:flex-1" : ""}`}>
                   <div className="flex flex-col items-center flex-shrink-0" style={{ width: 148 }}>
                     <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-base flex-shrink-0 mb-4 ${
                       i === 0
@@ -341,7 +341,7 @@ export default function App() {
                     <p className="text-sm text-gray-400 text-center leading-snug px-1">{step.sub}</p>
                   </div>
                   {i < journeySteps.length - 1 && (
-                    <div className="flex items-center flex-1 relative" style={{ marginTop: -50 }}>
+                    <div className="hidden lg:flex items-center flex-1 relative" style={{ marginTop: -50 }}>
                       <div className="h-px bg-gradient-to-r from-gray-600 to-gray-500 w-full"></div>
                       <svg className="w-4 h-4 text-gray-500 absolute right-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
