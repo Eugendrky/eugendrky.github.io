@@ -25,7 +25,7 @@ const strategicLink = "https://t.me/eugendrky?text=%D0%97%D0%B0%D0%BF%D0%B8%D1%8
 
 /* Единая ширина контента и отступы для всех секций */
 const WRAP = "w-full relative z-10";
-const SECTION_PAD = "relative overflow-hidden grain py-20 sm:py-28 px-6 sm:px-10 lg:px-16";
+const SECTION_PAD = "relative overflow-hidden grain py-10 sm:py-14 px-6 sm:px-10 lg:px-16";
 
 function BtnLime({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
@@ -141,7 +141,7 @@ export default function App() {
       {/* ─── HERO ─── */}
       <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
         <Decor variant="glow" />
-        <div className={`relative z-10 ${WRAP} w-full pt-8 lg:pt-40 pb-24`}>
+        <div className={`relative z-10 ${WRAP} w-full pt-8 lg:pt-40 pb-12`}>
           <div aria-hidden className="relative mx-auto mb-8 w-full max-w-[340px] aspect-square [container-type:inline-size] pointer-events-none lg:absolute lg:-right-10 lg:top-[10%] lg:w-[min(460px,calc(100vw-780px))] lg:max-w-none">
             <div className="ring-lime inset-0 opacity-80" />
             <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
@@ -186,46 +186,46 @@ export default function App() {
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Управление маркетингом</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">
             Какие задачи я беру на себя
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-y-5 lg:grid-rows-[repeat(7,auto)]">
-            <div className="glass p-8 sm:p-10 lg:p-12 rounded-[2rem] lg:grid lg:row-span-7 lg:grid-rows-subgrid">
-              <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8 lg:mb-3">С чем ко мне обращаются</p>
-              <div className="space-y-5 lg:contents lg:space-y-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-y-3 lg:grid-rows-[repeat(7,auto)]">
+            <div className="glass p-5 sm:p-7 lg:p-8 rounded-[2rem] lg:grid lg:row-span-7 lg:grid-rows-subgrid">
+              <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-4 lg:mb-1">С чем ко мне обращаются</p>
+              <div className="space-y-3 lg:contents lg:space-y-0">
                 {[
-                  "У каждого подрядчика свой отчёт. Как оценить общий результат?",
-                  "Какие каналы приводят клиентов и окупаются?",
-                  "Почему в одном месяце заявок много, а в следующем их почти нет?",
-                  "Как передать ежедневный контроль за работой команды?",
-                  "Заявок много. Почему до оплаты доходят единицы?",
-                  "Кто отвечает за результат, если в проекте участвуют несколько команд?",
+                  "Как оценить работу всех подрядчиков?",
+                  "Какие рекламные каналы окупаются?",
+                  "Почему число заявок меняется от месяца к месяцу?",
+                  "Кому передать ежедневный контроль за командой?",
+                  "Почему заявок много, а продаж мало?",
+                  "Кто отвечает за общий результат?",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <span className="text-gray-400 text-sm font-mono mt-0.5 flex-shrink-0 w-5">{String(i + 1).padStart(2, "0")}</span>
-                    <p className="text-gray-300 text-base sm:text-lg leading-snug">{item}</p>
+                    <p className="text-gray-300 text-base xl:text-lg leading-snug">{item}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-lime-400 border border-transparent p-8 sm:p-10 lg:p-12 rounded-[2rem] lg:grid lg:row-span-7 lg:grid-rows-subgrid">
-              <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-8 lg:mb-3">Как я решаю эти задачи</p>
-              <div className="space-y-5 lg:contents lg:space-y-0">
+            <div className="bg-lime-400 border border-transparent p-5 sm:p-7 lg:p-8 rounded-[2rem] lg:grid lg:row-span-7 lg:grid-rows-subgrid">
+              <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-4 lg:mb-1">Как я решаю эти задачи</p>
+              <div className="space-y-3 lg:contents lg:space-y-0">
                 {[
-                  "Собираю расходы, заявки и продажи в одном отчёте",
-                  "Сравниваю стоимость привлечения клиента и окупаемость по каналам",
-                  "Смотрю, как менялись расходы и количество заявок по каждому источнику",
-                  "Ставлю задачи команде и подрядчикам, проверяю выполнение",
-                  "Разбираю воронку и слушаю звонки менеджеров, чтобы понять, почему клиенты не доходят до оплаты",
-                  "Распределяю задачи между участниками проекта и отвечаю за общий результат маркетинга",
+                  "Свожу расходы, заявки и продажи в один отчёт",
+                  "Сравниваю стоимость клиента и окупаемость каналов",
+                  "Сравниваю расходы и заявки по источникам за каждый месяц",
+                  "Ставлю задачи команде и проверяю выполнение",
+                  "Изучаю воронку и слушаю звонки, чтобы найти причины отказов",
+                  "Распределяю задачи и лично отвечаю за маркетинг",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <svg className="w-5 h-5 text-black flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
-                    <p className="text-black text-base sm:text-lg leading-snug font-medium">{item}</p>
+                    <p className="text-black text-base xl:text-lg leading-snug font-medium">{item}</p>
                   </div>
                 ))}
               </div>
@@ -245,7 +245,7 @@ export default function App() {
         <Decor variant="glowL" />
         <div className={WRAP}>
           <EyebrowDark>Обо мне</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">
             Мой опыт в маркетинге
           </h2>
 
@@ -290,11 +290,11 @@ export default function App() {
       </section>
 
       {/* ─── PROJECTS ─── */}
-      <section id="specialization" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-lime-400 text-black pb-48 sm:pb-56`}>
+      <section id="specialization" className={`scroll-mt-16 md:scroll-mt-10 ${SECTION_PAD} bg-lime-400 text-black pb-48 sm:pb-56`}>
         <div aria-hidden className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full border-[70px] border-black/10 pointer-events-none"></div>
         <div className={WRAP}>
           <span className="inline-block mb-6 px-4 py-1.5 rounded-lg bg-black text-lime-400 -rotate-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">Специализация</span>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">
             С какими проектами работаю
           </h2>
 
@@ -320,7 +320,7 @@ export default function App() {
             ))}
           </div>
 
-          <div className="mt-14 pt-10 border-t border-black/15">
+          <div className="mt-7 pt-5 border-t border-black/15">
             <p className="text-lg sm:text-xl text-black/70 leading-relaxed">
               В таких проектах клиенту нужно время, чтобы принять решение. Поэтому я планирую, что показать ему после первого контакта и как поддерживать связь до покупки.
             </p>
@@ -338,12 +338,12 @@ export default function App() {
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
             Как клиент приходит к покупке
           </h2>
-          <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
+          <p className="text-lg sm:text-xl text-gray-400 mb-7 sm:mb-10">
             Разбираю каждый этап, чтобы понять, где клиент останавливается и что мешает ему купить.
           </p>
 
           {/* Customer Journey */}
-          <div className="mb-16 sm:mb-20 pb-4">
+          <div className="mb-8 sm:mb-10 pb-2">
             <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:gap-0 w-full">
               {journeySteps.map((step, i) => (
                 <div key={i} className={`flex items-center ${i < journeySteps.length - 1 ? "lg:flex-1" : ""}`}>
@@ -408,27 +408,39 @@ export default function App() {
       </section>
 
       {/* ─── SERVICES ─── */}
-      <section id="services" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-[#050505] text-white`}>
+      <section id="services" className={`scroll-mt-16 md:scroll-mt-10 ${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Что я делаю</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Услуги</h2>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">Услуги</h2>
 
           <div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-5 mb-8">
               {[
-                ["Вывести продукт на рынок", "Определяю, кому продавать продукт и как объяснить его ценность. Разрабатываю стратегию маркетинга и план запуска."],
-                ["Привлечь больше заявок", "Сравниваю рекламные каналы по стоимости заявки и привлечённого клиента. На основе этих данных выбираю каналы и распределяю бюджет."],
-                ["Довести больше заявок до продажи", "Разбираю воронку, чтобы понять, где клиенты останавливаются. Планирую серию писем и вебинаров с ответами на вопросы перед покупкой."],
-                ["Получать клиентов из поиска", "Разрабатываю сайт и блог, подбираю темы под поисковые запросы клиентов и составляю план публикаций."],
-                ["Подготовить материалы для продаж", "Определяю, как рассказывать о продукте на сайте и на встречах. Разрабатываю брендбук, дизайн и презентации для отдела продаж."],
-                ["Принять решение по маркетингу", "На консультации разбираю вашу бизнес-задачу и предлагаю план действий. В формате личного наставничества помогаю внедрить решения и оценить результат."],
-              ].map(([task, description], i) => (
-                <article key={task} className="glass rounded-[2rem] p-6 sm:p-8">
-                  <span aria-hidden="true" className="font-mono text-lime-400 text-sm">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="text-xl sm:text-2xl font-bold leading-tight mt-4 mb-3">{task}</h3>
-                  <p className="text-base sm:text-lg text-gray-300 leading-relaxed">{description}</p>
-                </article>
+                { title: "Запуск и продвижение продукта", items: [
+                  "Маркетинговая стратегия", "Вывод продукта на рынок", "Стратегия коммуникаций",
+                  "Брендбук и дизайн", "Презентации для продаж",
+                ] },
+                { title: "Привлечение клиентов", items: [
+                  "Разработка сайта", "Запуск SEO-блога", "Контент-план",
+                  "Привлечение заявок", "Анализ рекламных каналов",
+                ] },
+                { title: "Продажи и работа с командой", items: [
+                  "Анализ воронки продаж", "Серии писем и вебинары",
+                  "Консультации по маркетингу и бизнесу", "Менторство", "Личное наставничество",
+                ] },
+              ].map(({ title, items }) => (
+                <div key={title} className="lg:grid lg:row-span-6 lg:grid-rows-subgrid lg:gap-y-2">
+                  <h3 className="font-semibold text-lg text-lime-400 mb-3 lg:mb-1">{title}</h3>
+                  <ul className="grid gap-2 sm:grid-cols-2 lg:contents">
+                    {items.map(item => (
+                      <li key={item} className="glass flex items-center gap-3 px-5 py-3 rounded-full">
+                        <span aria-hidden="true" className="w-1.5 h-1.5 bg-lime-400 rounded-full shrink-0" />
+                        <span className="text-base text-gray-200 leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
 
@@ -443,7 +455,7 @@ export default function App() {
       <section className={`${SECTION_PAD} bg-[#050505]`}>
         <div className={`${WRAP} bg-white text-black rounded-[2rem] p-8 sm:p-12 lg:p-14`}>
           <Eyebrow>Опыт</Eyebrow>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Компании, где я работал</h2>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">Компании, где я работал</h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {[
@@ -471,11 +483,11 @@ export default function App() {
       </section>
 
       {/* ─── CASES ─── */}
-      <section id="cases" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-[#050505] text-white`}>
+      <section id="cases" className={`scroll-mt-16 md:scroll-mt-10 ${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="ring" />
         <div className={WRAP}>
           <EyebrowDark>Портфолио</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Кейсы</h2>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">Кейсы</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {[
@@ -527,7 +539,7 @@ export default function App() {
         <Decor variant="arcs" />
         <div className={WRAP}>
           <EyebrowDark>Партнерство</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">
             Совместные вебинары и мероприятия
           </h2>
 
@@ -564,7 +576,7 @@ export default function App() {
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
             Что я делаю за <span className="text-lime-400">3 месяца</span>
           </h2>
-          <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
+          <p className="text-lg sm:text-xl text-gray-400 mb-7 sm:mb-10">
             Я выстраиваю работу отдела маркетинга так, чтобы через три месяца ваши специалисты могли вести её самостоятельно.
           </p>
 
@@ -610,7 +622,7 @@ export default function App() {
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Кейсы</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Результаты для бизнеса</h2>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">Результаты для бизнеса</h2>
 
           <div className="grid gap-6 sm:gap-8">
             {[
@@ -694,7 +706,7 @@ export default function App() {
         <Decor variant="ring" />
         <div className={WRAP}>
           <EyebrowDark>Материалы</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Эфиры, мастер-классы и статьи</h2>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">Эфиры, мастер-классы и статьи</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
@@ -810,13 +822,13 @@ export default function App() {
       </section>
 
       {/* ─── STRATEGIC SESSION ─── */}
-      <section id="strategy" className={`scroll-mt-16 md:scroll-mt-6 ${SECTION_PAD} bg-[#050505] text-white`}>
+      <section id="strategy" className={`scroll-mt-16 md:scroll-mt-10 ${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="arcs" />
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Первый шаг</EyebrowDark>
           <p className="text-xl sm:text-2xl text-gray-400 mb-4">На встрече я разберу, где вы теряете клиентов и что стоит изменить в первую очередь.</p>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">
             Стратегическая консультация
           </h2>
 
@@ -861,7 +873,7 @@ export default function App() {
       </section>
 
       {/* ─── FOOTER ─── */}
-      <footer className={`py-14 px-6 sm:px-10 lg:px-16 bg-[#050505] border-t border-lime-400/30 text-white`}>
+      <footer className={`py-7 px-6 sm:px-10 lg:px-16 bg-[#050505] border-t border-lime-400/30 text-white`}>
         <div className={`${WRAP} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6`}>
           <div>
             <p className="font-bold text-xl">Евгений Дроздовский</p>
