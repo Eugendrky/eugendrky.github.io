@@ -56,3 +56,10 @@
   background: radial-gradient(closest-side, transparent 78%, rgba(163, 230, 53, 0.55) 97%, transparent 100%);
   filter: blur(6px);
 }
+
+@media (max-width: 767px) {
+  html { scroll-padding-top: 4.5rem; }
+}
+@media (max-width: 359px) {
+  nav[aria-label="Разделы сайта"] > a { font-size: 0.8125rem; padding-inline: 0.25rem; }
+}
