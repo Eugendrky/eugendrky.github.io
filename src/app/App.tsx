@@ -119,26 +119,26 @@ export default function App() {
       {/* ─── HERO ─── */}
       <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
         <Decor variant="glow" />
-        <div aria-hidden className="ring-lime hidden xl:block w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] right-6 top-[10%] opacity-80 pointer-events-none"></div>
-        <div aria-hidden className="hidden xl:block absolute right-6 top-[10%] w-[380px] h-[380px] lg:w-[460px] lg:h-[460px] z-10 pointer-events-none">
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "30%", top: "24%", transform: "rotate(-4deg)" }}>LTV</span>
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "70%", top: "26%", transform: "rotate(9deg)" }}>CJM</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "6%", top: "46%", transform: "rotate(5deg)" }}>CRM</span>
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "44%", top: "48%", transform: "rotate(-7deg)" }}>воронка</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "74%", top: "56%", transform: "rotate(4deg)" }}>лиды</span>
-          <span className="absolute bg-lime-400 text-black rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "20%", top: "70%", transform: "rotate(-5deg)" }}>SEO</span>
-          <span className="absolute glass bg-black/60 text-white rounded-full px-4 py-1.5 text-sm sm:text-base font-semibold" style={{ position: "absolute", left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
-        </div>
-        <div className={`relative z-10 ${WRAP} w-full pt-40 pb-24`}>
+        <div className={`relative z-10 ${WRAP} w-full pt-8 lg:pt-40 pb-24`}>
+          <div aria-hidden className="relative mx-auto mb-8 w-full max-w-[340px] aspect-square [container-type:inline-size] pointer-events-none lg:absolute lg:-right-10 lg:top-[10%] lg:w-[min(460px,calc(100vw-780px))] lg:max-w-none">
+            <div className="ring-lime inset-0 opacity-80" />
+            <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
+            <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
+            <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "30%", top: "24%", transform: "rotate(-4deg)" }}>LTV</span>
+            <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "70%", top: "26%", transform: "rotate(9deg)" }}>CJM</span>
+            <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "6%", top: "46%", transform: "rotate(5deg)" }}>CRM</span>
+            <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "44%", top: "48%", transform: "rotate(-7deg)" }}>воронка</span>
+            <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "74%", top: "56%", transform: "rotate(4deg)" }}>лиды</span>
+            <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "20%", top: "70%", transform: "rotate(-5deg)" }}>SEO</span>
+            <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
+          </div>
           <div className="flex items-center gap-3 mb-8">
-                  <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl">
+                  <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl lg:max-w-[660px] min-[1360px]:max-w-3xl">
               Внешний директор по маркетингу для бизнеса, которому нужен рост, а не эксперименты
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
+          <h1 className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
             <span className="block text-lime-400">через системный</span>
