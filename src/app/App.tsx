@@ -356,26 +356,32 @@ export default function App() {
           </div>
 
           {/* Zones */}
-          <div className="glass rounded-[2rem] p-8 sm:p-10 lg:p-12">
-            <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">Зоны ответственности</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="glass rounded-[2rem] p-5 sm:p-8 lg:p-10">
+            <h3 id="responsibilities" className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">Зоны ответственности</h3>
+            <ol aria-labelledby="responsibilities" className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {[
-                "Позиционирование",
-                "Стратегия",
-                "Сайты",
-                "Аналитика",
-                "Контент",
-                "Мероприятия",
-                "CRM",
-                "Маркетинг и продажи",
-                "Команда",
-                "Подрядчики",
+                "Определяю цели маркетинга",
+                "Выбираю целевые сегменты",
+                "Формулирую позиционирование",
+                "Разрабатываю стратегию",
+                "Планирую запуск продуктов",
+                "Планирую бюджет",
+                "Распределяю расходы по каналам",
+                "Прогнозирую число заявок",
+                "Контролирую стоимость привлечения клиента",
+                "Оцениваю окупаемость маркетинга",
+                "Формирую команду",
+                "Распределяю ответственность",
+                "Ставлю задачи подрядчикам",
+                "Согласую с отделом продаж критерии целевой заявки",
+                "Разбираю с командой отклонения от плана",
               ].map((item, i) => (
-                <div key={i} className="bg-white/5 border border-white/10 rounded-full px-4 py-3 hover:border-lime-400/40 hover:bg-gray-800 transition-all duration-200">
-                  <span className="text-base text-gray-300 leading-snug">{item}</span>
-                </div>
+                <li key={item} className="flex items-start sm:flex-col gap-3 rounded-2xl bg-white/5 border border-white/10 p-4">
+                  <span aria-hidden="true" className="font-mono text-sm text-lime-400">{String(i + 1).padStart(2, "0")}</span>
+                  <span lang="ru" className="text-base leading-snug text-gray-200 hyphens-auto">{item}</span>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </div>
       </section>
