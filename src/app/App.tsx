@@ -134,28 +134,28 @@ export default function App() {
           </div>
           <div className="flex items-center gap-3 mb-8">
                   <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl lg:max-w-[660px] min-[1360px]:max-w-3xl">
-              Внешний директор по маркетингу для бизнеса, которому нужен рост, а не эксперименты
+              Внешний директор по маркетингу
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
-            <span className="block text-lime-400">через системный</span>
-            <span className="block">маркетинг</span>
+            <span className="block text-lime-400">с длинным циклом</span>
+            <span className="block">сделки</span>
           </h1>
 
           <div className="my-10 sm:my-12 border-t border-white/15 w-full"></div>
 
           <div className="flex flex-col lg:flex-row lg:items-end gap-10 lg:gap-20">
             <p className="text-lg sm:text-xl text-gray-400 leading-relaxed flex-1">
-              Работал с бизнес-клубами, программами MBA и магистратуры, авторскими программами стоимостью до 5 млн ₽, маркетинговым консалтингом и частным образованием.
+              Беру на себя управление командой и подрядчиками. Разбираюсь, какие каналы приводят клиентов, где мы теряем заявки и как распределить рекламный бюджет.
             </p>
             <div className="flex flex-col gap-3 flex-shrink-0">
               <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
                 Записаться на консультацию
               </BtnLime>
-              <p className="text-sm text-gray-400 text-center">Встреча-знакомство - 30 минут</p>
+              <p className="text-sm text-gray-400 text-center">Первая встреча длится 30 минут</p>
             </div>
           </div>
         </div>
@@ -165,22 +165,22 @@ export default function App() {
       <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="glow" />
         <div className={WRAP}>
-          <EyebrowDark>Зачем это нужно</EyebrowDark>
+          <EyebrowDark>Управление маркетингом</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
-            Ваш маркетинг не управляется -<br className="hidden sm:block" /> и вы за это платите
+            Какие задачи я беру на себя
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             <div className="glass p-8 sm:p-10 lg:p-12 rounded-[2rem]">
-              <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">Что происходит сейчас</p>
+              <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">С чем ко мне обращаются</p>
               <div className="space-y-5">
                 {[
-                  "Подрядчики что-то делают, но никто не отвечает за результат",
-                  "Непонятно, какие каналы реально приносят прибыль",
-                  "Нет системы, которая стабильно даёт заявки",
-                  "Вы постоянно вникаете в маркетинг вместо управления бизнесом",
-                  "Заявки приходят случайно и не прогнозируются",
-                  "Нет человека, который отвечает за маркетинг как за функцию",
+                  "У каждого подрядчика свой отчёт. Как оценить общий результат?",
+                  "Какие каналы приводят клиентов и окупаются?",
+                  "Почему в одном месяце заявок много, а в следующем их почти нет?",
+                  "Как передать ежедневный контроль за работой команды?",
+                  "Заявок много. Почему до оплаты доходят единицы?",
+                  "Кто отвечает за результат, если в проекте участвуют несколько команд?",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <span className="text-gray-400 text-sm font-mono mt-0.5 flex-shrink-0 w-5">{String(i + 1).padStart(2, "0")}</span>
@@ -191,15 +191,15 @@ export default function App() {
             </div>
 
             <div className="bg-lime-400 p-8 sm:p-10 lg:p-12 rounded-[2rem]">
-              <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-8">Что вы получите</p>
+              <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-8">Как я решаю эти задачи</p>
               <div className="space-y-5">
                 {[
-                  "Один ответственный за результат маркетинга",
-                  "Понимание, откуда приходят деньги и какие каналы работают",
-                  "Систему привлечения заявок, а не разовые всплески",
-                  "Освобождение от операционки - фокус на бизнесе",
-                  "Прогнозируемый поток заявок и управляемую воронку",
-                  "Маркетинг как понятную и контролируемую функцию",
+                  "Собираю расходы, заявки и продажи в одном отчёте",
+                  "Сравниваю стоимость привлечения клиента и окупаемость по каналам",
+                  "Смотрю, как менялись расходы и количество заявок по каждому источнику",
+                  "Ставлю задачи команде и подрядчикам, проверяю выполнение",
+                  "Разбираю воронку и слушаю звонки менеджеров, чтобы понять, на каком этапе и почему мы теряем клиентов",
+                  "Распределяю задачи между участниками проекта и отвечаю за общий результат маркетинга",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <svg className="w-5 h-5 text-black flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -214,7 +214,7 @@ export default function App() {
 
           <div className="mt-12">
             <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
-              Хочу управляемый маркетинг
+              Обсудить задачи
             </BtnLime>
           </div>
         </div>
@@ -226,7 +226,7 @@ export default function App() {
         <div className={WRAP}>
           <EyebrowDark>Обо мне</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
-            С вами работает человек, а не обезличенное агентство
+            Мой опыт в маркетинге
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
@@ -244,17 +244,17 @@ export default function App() {
               </div>
 
               <div className="space-y-5 text-base sm:text-lg text-gray-300 leading-relaxed">
-                <p>Более 10 лет практического опыта в управлении маркетингом.</p>
-                <p>С 2024 г. - Директор по маркетингу Глобального университета Рыбакова.</p>
-                <p>С 2019 по 2023 г. - Руководил маркетингом премиальных бизнес-клубов «Атланты» и Club500.</p>
-                <p>Опыт в EdTech, медицине, B2B, бизнес-клубах, рекламных агентствах.</p>
-                <p>Управлял кросс-функциональными командами от 15 человек.</p>
-                <p>Выстраивал маркетинговые бизнес-процессы с нуля до масштабирования системы.</p>
-                <p>Выпускник экономического университета ASEM, специальность - Маркетинг. Членство в EUA.</p>
+                <p>Больше 10 лет руковожу маркетингом.</p>
+                <p>С 2024 года работаю директором по маркетингу Глобального университета Рыбакова.</p>
+                <p>С 2019 по 2023 год руководил маркетингом бизнес-клубов «Атланты» и Club500.</p>
+                <p>Работал в образовательных проектах, медицине, B2B и рекламных агентствах.</p>
+                <p>Руководил командами из 15 и более специалистов разных направлений.</p>
+                <p>Запускал маркетинг с нуля и перестраивал работу команды по мере роста бизнеса.</p>
+                <p>Окончил экономический университет ASEM по специальности «Маркетинг». Состою в EUA.</p>
 
                 <div className="glass text-white p-6 rounded-2xl mt-6">
                   <p className="text-base sm:text-lg font-medium">
-                    Мой подход: опыт + AI = результат быстрее и дешевле, чем у классических агентств.
+                    В работе использую искусственный интеллект. За решения по стратегии, бюджету и работе команды отвечаю лично.
                   </p>
                 </div>
               </div>
@@ -280,12 +280,12 @@ export default function App() {
 
           <div className="divide-y divide-black/15">
             {[
-              { n: "01", title: "Бизнес-клубы", note: "членство, мероприятия, комьюнити" },
+              { n: "01", title: "Бизнес-клубы", note: "членство, мероприятия, работа с сообществом" },
               { n: "02", title: "MBA, EMBA, магистратура", note: "образовательные программы с высоким чеком" },
               { n: "03", title: "Авторские образовательные программы", note: "до 5 млн ₽ за программу" },
               { n: "04", title: "Маркетинговый консалтинг", note: "B2B, проектные продажи" },
-              { n: "05", title: "Частные школы и детские сады", note: "длинный цикл, эмоциональная продажа" },
-              { n: "06", title: "Программы высокого среднего чека", note: "сложный продукт, требующий доверия" },
+              { n: "05", title: "Частные школы и детские сады", note: "длительный выбор программы и места обучения" },
+              { n: "06", title: "Программы с высоким чеком", note: "сложный продукт, требующий доверия" },
             ].map((item) => (
               <div
                 key={item.n}
@@ -302,7 +302,7 @@ export default function App() {
 
           <div className="mt-14 pt-10 border-t border-black/15">
             <p className="text-lg sm:text-xl text-black/70 leading-relaxed">
-              Несмотря на разные рынки, все эти проекты объединяет одно - сложный продукт, длинный цикл сделки и необходимость выстраивать доверие клиента до покупки.
+              В таких проектах клиенту нужно время, чтобы принять решение. Поэтому я планирую, что мы покажем ему после первого контакта и как будем поддерживать связь до покупки.
             </p>
           </div>
         </div>
@@ -314,12 +314,12 @@ export default function App() {
       <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="ring" />
         <div className={WRAP}>
-          <EyebrowDark>Что объединяет мой опыт</EyebrowDark>
+          <EyebrowDark>Работа с воронкой</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-            Не просто привожу лидов -<br className="hidden sm:block" /> строю маркетинговую систему
+            Как клиент приходит к покупке
           </h2>
           <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
-            Моя работа редко ограничивается рекламой. Обычно я отвечаю за весь путь клиента:
+            Разбираю каждый этап, чтобы понять, где клиент останавливается и что мешает ему купить.
           </p>
 
           {/* Customer Journey */}
@@ -352,7 +352,7 @@ export default function App() {
               ))}
             </div>
             <p className="text-sm text-gray-500 mt-8">
-              Я отвечаю за каждую точку этого пути - от первого касания до повторной продажи
+              После первой продажи смотрю, какие клиенты возвращаются и как часто покупают снова.
             </p>
           </div>
 
@@ -392,10 +392,10 @@ export default function App() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12 lg:grid-cols-3">
               {[
                 "Разработка маркетинговой стратегии",
-                "Воронка прогрева по пути клиента",
+                "Серия писем, вебинаров и других материалов для потенциальных клиентов",
                 "Коммуникационная стратегия",
-                "Контент-маркетинг стратегия",
-                "Привлечение новых заявок",
+                "План работы с контентом",
+                "Привлечение заявок",
                 "Вывод нового продукта на рынок",
                 "Работа с воронкой продаж",
                 "Менторство",
@@ -403,8 +403,8 @@ export default function App() {
                 "Консультации по маркетингу и бизнесу",
                 "Разработка сайта",
                 "Разработка SEO-блога",
-                "Брендбук, дизайн, презентации, визуал",
-                "Аналитика рекламных источников",
+                "Разработка брендбука, дизайн и оформление презентаций",
+                "Оценка эффективности рекламных каналов",
               ].map((service, i) => (
                 <div key={i} className="glass flex items-center gap-3 px-5 py-4 rounded-full">
                   <div className="w-1.5 h-1.5 bg-lime-400 rounded-full flex-shrink-0"></div>
@@ -543,24 +543,24 @@ export default function App() {
         <div className={WRAP}>
           <EyebrowDark>Формат работы</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
-            Собираю маркетинг в систему <span className="text-lime-400">за 3 месяца</span>
+            Что мы делаем за <span className="text-lime-400">3 месяца</span>
           </h2>
           <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
-            Дальше вы можете вести его сами внутри команды
+            За это время мы с командой настраиваем работу маркетинга так, чтобы дальше ваши специалисты могли вести его самостоятельно.
           </p>
 
           <div className="glass rounded-[2rem] p-8 sm:p-10 lg:p-12">
             <p className="text-lg sm:text-xl text-gray-300 mb-10">
-              Мы с командой заходим, наводим порядок и выстраиваем всё, что должно работать в маркетинге:
+              Начинаем со стратегии и бюджета. Затем разбираем, как заявки переходят в продажи и кто отвечает за каждый этап.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
               {[
-                "Стратегия и экономика",
-                "Воронка и аналитика",
-                "Команда и зоны ответственности",
-                "Подрядчики и контроль",
-                "Инструменты и автоматизация",
+                "Определяем, сколько стоит привлечение клиента и какие каналы окупаются",
+                "Настраиваем аналитику от первого контакта до оплаты",
+                "Распределяем задачи и ответственность внутри команды",
+                "Согласуем задачи с подрядчиками и проверяем результаты",
+                "Подбираем инструменты и автоматизируем повторяющиеся задачи",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4">
                   <div className="w-10 h-10 bg-lime-400 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -573,14 +573,14 @@ export default function App() {
 
             <div className="bg-lime-400 p-6 sm:p-8 rounded-2xl">
               <p className="text-black text-base sm:text-lg font-medium leading-relaxed">
-                В итоге вы получаете не «маркетинг на аутсорсе», а готовую систему, которую можно передать команде и масштабировать дальше.
+                К концу третьего месяца ваша команда сможет оценивать результаты по каналам, планировать расходы и контролировать работу подрядчиков.
               </p>
             </div>
           </div>
 
           <div className="mt-10">
             <BtnLime href={telegramLink} className="px-10 py-4 text-lg font-bold">
-              Хочу систему, а не хаос
+              Обсудить проект
             </BtnLime>
           </div>
         </div>
@@ -596,37 +596,37 @@ export default function App() {
           <div className="grid gap-6 sm:gap-8">
             {[
               {
-                title: "От хаоса к прозрачности",
-                problem: "Не было аналитики - бюджет распределялся хаотично. Заявки шли из разных источников, но данные не сходились. Руководство принимало решения «на глаз».",
+                title: "Как оценить окупаемость рекламы",
+                problem: "Данные по заявкам из разных источников расходились. Руководству было трудно решить, на какие каналы выделить бюджет.",
                 actions: [
                   "Внедрил сквозную аналитику",
-                  "Настроил корректный сбор данных по UTM-меткам",
+                  "Настроил сбор данных по UTM-меткам",
                   "Синхронизировал CRM с рекламными кабинетами и коллтрекингом",
-                  "Свёл всё в единый BI-дашборд - от расходов до LTV клиента",
+                  "Собрал в одном отчёте расходы на рекламу и данные о доходе от клиентов за всё время работы с ними",
                 ],
-                result: "Управленцы видят CAC, ROI и точки утечки бюджета в реальном времени. Маркетинг перестал быть «чёрным ящиком».",
+                result: "Руководители в реальном времени видят стоимость привлечения клиента и окупаемость вложений по каналам. По этим данным можно решить, где сократить расходы.",
               },
               {
-                title: "От мусорного трафика к покупателям",
-                problem: "Лиды были, но клиенты не покупали. Конверсия в продажи была минимальной - бюджет фактически приводил нецелевой трафик.",
+                title: "Как повысить конверсию заявок в продажи",
+                problem: "Реклама приводила много заявок, но до покупки доходили единицы.",
                 actions: [
                   "Провёл когортный анализ лидов",
                   "Прослушал звонки и встречи менеджеров",
-                  "Составил поведенческий профиль идеального клиента",
-                  "Перестроил медиамикс: убрал неэффективные каналы, усилил рабочие",
+                  "Определил, что общего в поведении клиентов, которые совершили покупку",
+                  "Исключил неэффективные каналы и усилил те, которые приводили покупателей",
                 ],
-                result: "CPL сохранился, но конверсия в продажи выросла кратно. Заявки стали реальными клиентами.",
+                result: "При той же стоимости заявки конверсия в продажу выросла в несколько раз.",
               },
               {
-                title: "От долгих сделок к предсказуемой системе",
-                problem: "Стоимость привлечения клиента была слишком высокой, а цикл сделки растягивался на недели.",
+                title: "Как сократить срок сделки",
+                problem: "На привлечение клиента уходило слишком много денег. От первого обращения до оплаты проходили недели.",
                 actions: [
-                  "Построил CJM (customer journey map)",
-                  "Нашёл узкие места и точки отвала клиентов",
-                  "Выстроил систему касаний: email-прогрев, вебинары, контент, ретаргетинг",
-                  "Оптимизировал CRM-воронку, отключил неэффективные каналы",
+                  "Составил карту пути клиента",
+                  "Определил, на каких этапах компания теряла клиентов",
+                  "Подключил рассылки, вебинары, контент и повторную рекламу",
+                  "Перестроил воронку в CRM и отключил неэффективные каналы",
                 ],
-                result: "Цикл сделки сократился, CAC снизился, ROMI вырос. Маркетинг и продажи работают как единый механизм.",
+                result: "Срок сделки сократился. Стоимость привлечения клиента снизилась, а окупаемость маркетинга выросла.",
               },
             ].map((cs, i) => (
               <div key={i} className="glass rounded-[2rem] p-8 lg:p-12">
@@ -664,7 +664,7 @@ export default function App() {
 
           <div className="mt-12">
             <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
-              Хочу такие изменения у себя
+              Обсудить мою задачу
             </BtnLime>
           </div>
         </div>
@@ -674,8 +674,8 @@ export default function App() {
       <section className={`${SECTION_PAD} bg-[#050505] text-white`}>
         <Decor variant="ring" />
         <div className={WRAP}>
-          <EyebrowDark>Контент</EyebrowDark>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Эфиры и мастер-классы</h2>
+          <EyebrowDark>Материалы</EyebrowDark>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">Эфиры, мастер-классы и статьи</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
@@ -754,9 +754,9 @@ export default function App() {
               </div>
             ))}
             <div className="glass rounded-[2rem] p-8 flex flex-col justify-center items-start gap-6 bg-black/40">
-              <p className="text-xl sm:text-2xl font-bold text-white leading-snug">Хотите разобрать ваш проект лично?</p>
+              <p className="text-xl sm:text-2xl font-bold text-white leading-snug">Хотите обсудить свой проект?</p>
               <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
-                Обсудить сотрудничество
+                Написать в Telegram
               </BtnLime>
             </div>
           </div>
@@ -770,20 +770,20 @@ export default function App() {
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Первый шаг</EyebrowDark>
-          <p className="text-xl sm:text-2xl text-gray-400 mb-4">Не обязательно сразу передавать маркетинг целиком.</p>
+          <p className="text-xl sm:text-2xl text-gray-400 mb-4">На встрече разберём, где вы теряете клиентов и что стоит изменить в первую очередь.</p>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
-            Можно начать с одной стратегической встречи
+            Стратегическая консультация
           </h2>
 
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-14">
             <div>
-              <p className="text-base sm:text-lg text-gray-400 mb-6">За 1,5 часа мы:</p>
+              <p className="text-base sm:text-lg text-gray-400 mb-6">За 1,5 часа мы обсудим четыре вопроса.</p>
               <div className="space-y-4">
                 {[
-                  "Разберём текущий маркетинг",
-                  "Найдём точки роста",
-                  "Посмотрим, где теряются потенциальные клиенты",
-                  "Определим, какие действия дадут максимальный эффект",
+                  "Как сейчас устроен ваш маркетинг?",
+                  "Какие каналы приводят покупателей?",
+                  "На каком этапе вы теряете потенциальных клиентов?",
+                  "Какие изменения могут сильнее всего повлиять на продажи?",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <div className="w-7 h-7 bg-lime-400 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -798,7 +798,7 @@ export default function App() {
             </div>
             <div className="glass rounded-[2rem] p-8">
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                После встречи вы получите понятный план дальнейших шагов - независимо от того, продолжим ли сотрудничество.
+                К концу встречи составим план действий. Вы сможете выполнить его со своей командой или продолжить работу со мной.
               </p>
             </div>
           </div>
@@ -820,7 +820,7 @@ export default function App() {
         <div className={`${WRAP} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6`}>
           <div>
             <p className="font-bold text-xl">Евгений Дроздовский</p>
-            <p className="text-gray-400 text-base mt-1">Маркетинг + AI для вашего лидерства на рынке</p>
+            <p className="text-gray-400 text-base mt-1">Внешний директор по маркетингу</p>
           </div>
           <div className="flex flex-col items-start sm:items-end gap-3">
             <BtnLime href={telegramLink} className="px-6 py-3 text-base">
