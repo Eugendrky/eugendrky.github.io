@@ -30,7 +30,7 @@ function figmaAssetPlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [
     figmaAssetPlugin(),
     react(),

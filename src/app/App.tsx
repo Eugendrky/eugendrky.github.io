@@ -132,17 +132,15 @@ export default function App() {
             <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
           </div>
           <div className="flex items-center gap-3 mb-8">
-                  <span className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl lg:max-w-[660px] min-[1360px]:max-w-3xl">
-              Внешний директор по маркетингу
-            </span>
+                  <h1 className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl lg:max-w-[660px] min-[1360px]:max-w-3xl">Внешний директор по маркетингу</h1>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
+          <p className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
             <span className="block text-lime-400">с длинным циклом</span>
             <span className="block">сделки</span>
-          </h1>
+          </p>
 
           <div className="my-10 sm:my-12 border-t border-white/15 w-full"></div>
 
