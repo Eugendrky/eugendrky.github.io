@@ -148,7 +148,7 @@ export default function App() {
 
           <div className="flex flex-col lg:flex-row lg:items-end gap-10 lg:gap-20">
             <p className="text-lg sm:text-xl text-gray-400 leading-relaxed flex-1">
-              Беру на себя управление командой и подрядчиками. Разбираюсь, какие каналы приводят клиентов, где мы теряем заявки и как распределить рекламный бюджет.
+              Беру на себя управление командой и подрядчиками. Разбираюсь, какие каналы приводят клиентов, на каком этапе теряются заявки и как распределить рекламный бюджет.
             </p>
             <div className="flex flex-col gap-3 flex-shrink-0">
               <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
@@ -169,10 +169,10 @@ export default function App() {
             Какие задачи я беру на себя
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            <div className="glass p-8 sm:p-10 lg:p-12 rounded-[2rem]">
-              <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8">С чем ко мне обращаются</p>
-              <div className="space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-y-5 lg:grid-rows-[repeat(7,auto)]">
+            <div className="glass p-8 sm:p-10 lg:p-12 rounded-[2rem] lg:grid lg:row-span-7 lg:grid-rows-subgrid">
+              <p className="text-base font-semibold uppercase tracking-[0.12em] text-gray-400 mb-8 lg:mb-3">С чем ко мне обращаются</p>
+              <div className="space-y-5 lg:contents lg:space-y-0">
                 {[
                   "У каждого подрядчика свой отчёт. Как оценить общий результат?",
                   "Какие каналы приводят клиентов и окупаются?",
@@ -189,15 +189,15 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bg-lime-400 p-8 sm:p-10 lg:p-12 rounded-[2rem]">
-              <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-8">Как я решаю эти задачи</p>
-              <div className="space-y-5">
+            <div className="bg-lime-400 border border-transparent p-8 sm:p-10 lg:p-12 rounded-[2rem] lg:grid lg:row-span-7 lg:grid-rows-subgrid">
+              <p className="text-base font-semibold uppercase tracking-[0.12em] text-black/50 mb-8 lg:mb-3">Как я решаю эти задачи</p>
+              <div className="space-y-5 lg:contents lg:space-y-0">
                 {[
                   "Собираю расходы, заявки и продажи в одном отчёте",
                   "Сравниваю стоимость привлечения клиента и окупаемость по каналам",
                   "Смотрю, как менялись расходы и количество заявок по каждому источнику",
                   "Ставлю задачи команде и подрядчикам, проверяю выполнение",
-                  "Разбираю воронку и слушаю звонки менеджеров, чтобы понять, на каком этапе и почему мы теряем клиентов",
+                  "Разбираю воронку и слушаю звонки менеджеров, чтобы понять, почему клиенты не доходят до оплаты",
                   "Распределяю задачи между участниками проекта и отвечаю за общий результат маркетинга",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
@@ -301,7 +301,7 @@ export default function App() {
 
           <div className="mt-14 pt-10 border-t border-black/15">
             <p className="text-lg sm:text-xl text-black/70 leading-relaxed">
-              В таких проектах клиенту нужно время, чтобы принять решение. Поэтому я планирую, что мы покажем ему после первого контакта и как будем поддерживать связь до покупки.
+              В таких проектах клиенту нужно время, чтобы принять решение. Поэтому я планирую, что показать ему после первого контакта и как поддерживать связь до покупки.
             </p>
           </div>
         </div>
@@ -434,13 +434,13 @@ export default function App() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {[
               { logo: globalUniversityLogo, alt: "Global University by Rybakov", zoom: true },
-              { logo: club500Logo, alt: "Club 500" },
+              { logo: club500Logo, alt: "Club 500", size: "scale-[0.74]" },
               { logo: atlantyLogo, alt: "Атланты" },
               { logo: mriyaLogo, alt: "MRIYA Resort & Spa" },
               { logo: skillzLogo, alt: "SKILLZ" },
               { logo: tochnoLogo, alt: "Точно" },
-              { logo: rybakovPlayschoolLogo, alt: "Rybakov Playschool" },
-              { logo: cvetuikiLogo, alt: "Цветники.ру" },
+              { logo: rybakovPlayschoolLogo, alt: "Rybakov Playschool", size: "scale-[0.79]" },
+              { logo: cvetuikiLogo, alt: "Цветники.ру", size: "scale-[0.75]" },
               { logo: barkinwoodLogo, alt: "Barkinwood" },
               { logo: villacarteGroupLogo, alt: "Villacarte Group", zoom: true },
             ].map((company, i) => (
@@ -448,7 +448,7 @@ export default function App() {
                 <ImageWithFallback
                   src={company.logo}
                   alt={company.alt}
-                  className={`w-full h-full object-contain grayscale ${"zoom" in company && company.zoom ? "scale-[1.7]" : ""} group-hover:grayscale-0 transition-all duration-300`}
+                  className={`w-full h-full object-contain grayscale ${"zoom" in company && company.zoom ? "scale-[1.7]" : company.size ?? ""} group-hover:grayscale-0 transition-all duration-300`}
                 />
               </div>
             ))}
@@ -548,24 +548,24 @@ export default function App() {
         <div className={WRAP}>
           <EyebrowDark>Формат работы</EyebrowDark>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
-            Что мы делаем за <span className="text-lime-400">3 месяца</span>
+            Что я делаю за <span className="text-lime-400">3 месяца</span>
           </h2>
           <p className="text-lg sm:text-xl text-gray-400 mb-14 sm:mb-20">
-            За это время мы с командой настраиваем работу маркетинга так, чтобы дальше ваши специалисты могли вести его самостоятельно.
+            Я выстраиваю работу отдела маркетинга так, чтобы через три месяца ваши специалисты могли вести её самостоятельно.
           </p>
 
           <div className="glass rounded-[2rem] p-8 sm:p-10 lg:p-12">
             <p className="text-lg sm:text-xl text-gray-300 mb-10">
-              Начинаем со стратегии и бюджета. Затем разбираем, как заявки переходят в продажи и кто отвечает за каждый этап.
+              Начинаю со стратегии и бюджета. Затем разбираю, как заявки переходят в продажи и кто отвечает за каждый этап.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
               {[
-                "Определяем, сколько стоит привлечение клиента и какие каналы окупаются",
-                "Настраиваем аналитику от первого контакта до оплаты",
-                "Распределяем задачи и ответственность внутри команды",
-                "Согласуем задачи с подрядчиками и проверяем результаты",
-                "Подбираем инструменты и автоматизируем повторяющиеся задачи",
+                "Определяю, сколько стоит привлечение клиента и какие каналы окупаются",
+                "Настраиваю аналитику от первого контакта до оплаты",
+                "Распределяю задачи и ответственность внутри команды",
+                "Согласую задачи с подрядчиками и проверяю результаты",
+                "Подбираю инструменты и автоматизирую повторяющиеся задачи",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4">
                   <div className="w-10 h-10 bg-lime-400 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -801,14 +801,14 @@ export default function App() {
         <Decor variant="glow" />
         <div className={WRAP}>
           <EyebrowDark>Первый шаг</EyebrowDark>
-          <p className="text-xl sm:text-2xl text-gray-400 mb-4">На встрече разберём, где вы теряете клиентов и что стоит изменить в первую очередь.</p>
+          <p className="text-xl sm:text-2xl text-gray-400 mb-4">На встрече я разберу, где вы теряете клиентов и что стоит изменить в первую очередь.</p>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-14 sm:mb-20">
             Стратегическая консультация
           </h2>
 
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-14">
             <div>
-              <p className="text-base sm:text-lg text-gray-400 mb-6">За 1,5 часа мы обсудим четыре вопроса.</p>
+              <p className="text-base sm:text-lg text-gray-400 mb-6">За 1,5 часа я разберу с вами четыре вопроса.</p>
               <div className="space-y-4">
                 {[
                   "Как сейчас устроен ваш маркетинг?",
@@ -829,7 +829,7 @@ export default function App() {
             </div>
             <div className="glass rounded-[2rem] p-8">
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                К концу встречи составим план действий. Вы сможете выполнить его со своей командой или продолжить работу со мной.
+                К концу встречи я составлю план действий. Вы сможете выполнить его со своей командой или продолжить работу со мной.
               </p>
             </div>
           </div>
