@@ -138,7 +138,7 @@ export default function App() {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] xl:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
+          <h1 className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
             <span className="block text-lime-400">через системный</span>
