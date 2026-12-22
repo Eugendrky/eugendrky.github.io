@@ -52,7 +52,7 @@
   width: 140%;
   aspect-ratio: 1;
   border-radius: 9999px;
-  transform: translateX(-50%);
+  transform: translateX(-25%);
   background: radial-gradient(closest-side, transparent 78%, rgba(163, 230, 53, 0.55) 97%, transparent 100%);
   filter: blur(6px);
 }
@@ -62,4 +62,68 @@
 }
 @media (max-width: 359px) {
   nav[aria-label="Разделы сайта"] > a { font-size: 0.8125rem; padding-inline: 0.25rem; }
+}
+
+/* Motion is decorative. All content is visible without scripting. */
+@keyframes orbit-turn { to { rotate: 360deg } }
+@keyframes label-drift {
+  from { translate: -0.5cqw -0.85cqw }
+  to { translate: 0.6cqw 0.85cqw }
+}
+@keyframes band-slide { to { transform: translateX(-50%) } }
+@keyframes rise-in {
+  from { opacity: .14; translate: 0 var(--rise, 16px) }
+  to { opacity: 1; translate: 0 0 }
+}
+@keyframes step-in {
+  from { opacity: .32; scale: .88 }
+  to { opacity: 1; scale: 1 }
+}
+@keyframes draw-link { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orbit.running .ring-lime { animation: orbit-turn 30s linear infinite }
+  .hero-orbit.running > span { animation: label-drift 4s ease-in-out infinite alternate }
+  .hero-orbit.running > span:nth-child(even) { animation-duration: 5.2s; animation-delay: -3s }
+  .hero-orbit.running > span:nth-child(3n) { animation-duration: 3.6s; animation-delay: -1.7s }
+  .hero-orbit.running > span:nth-child(4n) { animation-delay: -6s }
+  .hero-copy > span { animation: rise-in .48s cubic-bezier(.22,.7,.25,1) backwards }
+  .hero-copy > span:nth-child(2) { animation-delay: 80ms }
+  .hero-copy > span:nth-child(3) { animation-delay: 160ms }
+  .hero-copy > span:nth-child(4) { animation-delay: 240ms }
+  .page-motion section > .entered { animation: rise-in .5s ease-out backwards }
+  .ribbon-track { animation: band-slide 45s linear infinite paused }
+  .ribbon-track.running { animation-play-state: running }
+  .reverse-band .ribbon-track { animation-direction: reverse }
+  .journey-track > :nth-child(2) { --delay: .24s }
+  .journey-track > :nth-child(3) { --delay: .48s }
+  .journey-track > :nth-child(4) { --delay: .72s }
+  .journey-track > :nth-child(5) { --delay: .96s }
+  .journey-track.entered > div > div:first-child > div:first-child {
+    animation: step-in .32s ease-out var(--delay, 0s) backwards;
+  }
+  .journey-track.entered .journey-link {
+    animation: draw-link .3s ease-out calc(var(--delay, 0s) + .1s) backwards;
+  }
+  .page-motion :is(a.rounded-full, button) { transition: scale .18s, background-color .18s, box-shadow .18s }
+  .page-motion :is(a.rounded-full, button):active { scale: .97 }
+  @media (max-width: 767px) {
+    .page-motion { --rise: 7px }
+    .hero-orbit.running .ring-lime { animation-duration: 42s }
+    .ribbon-track { animation-duration: 62s }
+    .hero-copy > span { animation-duration: .32s }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .page-motion :is(.glass:not(span), #materials a) { position: relative }
+    .page-motion :is(.glass:not(span), #materials a)::after {
+      content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(240px circle at var(--gx,50%) var(--gy,50%), #baff001c, transparent);
+      opacity: 0; transition: opacity .24s;
+    }
+    .page-motion :is(.glass:not(span), #materials a):hover::after { opacity: 1 }
+    .page-motion a.rounded-full:hover { box-shadow: 0 4px 24px #a3e63535; scale: 1.025 }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-motion *, .page-motion *::after { animation: none !important; transition: none !important }
+  .page-motion a:hover, .page-motion .group:hover img { scale: 1 !important }
 }

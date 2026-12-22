@@ -33,7 +33,7 @@ function BtnLime({ href, children, className = "" }: { href: string; children: R
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 bg-lime-400 hover:bg-lime-300 text-black font-semibold rounded-full transition-all duration-200 hover:scale-105 shadow-lg ${className}`}
+      className={`inline-flex items-center justify-center gap-2 bg-lime-400 hover:bg-lime-300 text-black font-semibold rounded-full transition-all duration-200 hover:scale-[1.025] shadow-lg ${className}`}
     >
       {children}
     </a>
@@ -95,8 +95,8 @@ function Ribbon({ className = "", dark = true }: { className?: string; dark?: bo
   const word = "системный маркетинг";
   return (
     <div aria-hidden className={`absolute left-[-5%] w-[110%] py-3 whitespace-nowrap overflow-hidden pointer-events-none ${dark ? "bg-neutral-900 text-lime-400" : "bg-lime-400 text-black"} ${className}`}>
-      <span className="text-lg sm:text-xl font-medium tracking-wide">
-        {Array.from({ length: 14 }).map((_, i) => (
+      <span className="ribbon-track inline-flex text-lg sm:text-xl font-medium tracking-wide">
+        {Array.from({ length: 32 }).map((_, i) => (
           <span key={i} className="mx-6">{word}</span>
         ))}
       </span>
@@ -169,16 +169,51 @@ function ScrollMenu() {
   );
 }
 
+function usePageMotion() {
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!("IntersectionObserver" in window)) return;
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (!reduced.matches) entry.target.classList.add("entered");
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: 0 });
+    const loop = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle("running", entry.isIntersecting);
+    });
+    document.querySelectorAll(".page-motion section:not(:first-of-type) > .z-10, .journey-track").forEach(el => reveal.observe(el));
+    document.querySelectorAll(".hero-orbit, .ribbon-track").forEach(el => loop.observe(el));
+    const glow = (event: PointerEvent) => {
+      if (!fine.matches || reduced.matches || !(event.target instanceof Element)) return;
+      const card = event.target.closest<HTMLElement>(".page-motion .glass:not(span), #materials article, #materials a");
+      if (!card || card.closest("[aria-hidden]")) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--gx", (event.clientX - rect.left) + "px");
+      card.style.setProperty("--gy", (event.clientY - rect.top) + "px");
+    };
+    document.addEventListener("pointermove", glow, { passive: true });
+    return () => {
+      reveal.disconnect();
+      loop.disconnect();
+      document.removeEventListener("pointermove", glow);
+    };
+  }, []);
+}
+
 export default function App() {
+  usePageMotion();
   return (
-    <div className="min-h-screen bg-[#050505] text-white [overflow-wrap:anywhere]">
+    <div className="page-motion min-h-screen bg-[#050505] text-white [overflow-wrap:anywhere]">
 
       <ScrollMenu />
       {/* ─── HERO ─── */}
       <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
         <Decor variant="glow" />
         <div className={`relative z-10 ${WRAP} w-full flex flex-col lg:block pt-8 lg:pt-40 pb-12`}>
-          <div aria-hidden className="relative order-last mx-auto mt-6 lg:mt-0 w-full max-w-[280px] aspect-square [container-type:inline-size] pointer-events-none lg:absolute lg:-right-10 lg:top-[10%] lg:w-[min(460px,calc(100vw-780px))] lg:max-w-none">
+          <div aria-hidden className="hero-orbit relative order-last mx-auto mt-6 lg:mt-0 w-full max-w-[280px] aspect-square [container-type:inline-size] pointer-events-none lg:absolute lg:-right-10 lg:top-[10%] lg:w-[min(460px,calc(100vw-780px))] lg:max-w-none">
             <div className="ring-lime inset-0 opacity-80" />
             <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
             <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
@@ -194,7 +229,7 @@ export default function App() {
                   <h1 className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl lg:max-w-[660px] min-[1360px]:max-w-3xl">Внешний директор по маркетингу</h1>
           </div>
 
-          <p className="text-[min(54px,calc(9.4vw-4.512px))] sm:text-[min(8.1vw,60px)] lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
+          <p className="hero-copy text-[min(54px,calc(9.4vw-4.512px))] sm:text-[min(8.1vw,60px)] lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
             <span className="block text-lime-400">с длинным циклом</span>
@@ -363,7 +398,7 @@ export default function App() {
           </div>
         </div>
         <Ribbon className="bottom-24 sm:bottom-28 -rotate-3" />
-        <Ribbon className="bottom-6 rotate-2 opacity-90" />
+        <Ribbon className="reverse-band bottom-6 rotate-2 opacity-90" />
       </section>
 
       {/* ─── WHAT UNITES MY EXPERIENCE + CUSTOMER JOURNEY ─── */}
@@ -380,7 +415,7 @@ export default function App() {
 
           {/* Customer Journey */}
           <div className="mb-8 sm:mb-10 pb-2">
-            <div className="flex flex-wrap justify-center items-start gap-y-5 lg:flex-nowrap w-full">
+            <div className="journey-track flex flex-wrap justify-center items-start gap-y-5 lg:flex-nowrap w-full">
               {journeySteps.map((step, i) => (
                 <div key={i} className={`flex items-center w-1/2 min-[420px]:w-1/3 md:w-1/5 lg:w-auto ${i < journeySteps.length - 1 ? "lg:flex-1" : ""}`}>
                   <div className="flex flex-col items-center shrink-0 w-full lg:w-[148px]">
@@ -397,7 +432,7 @@ export default function App() {
                     <p className="text-[13px] sm:text-sm text-gray-400 text-center leading-snug px-1 text-balance">{step.sub}</p>
                   </div>
                   {i < journeySteps.length - 1 && (
-                    <div className="hidden lg:flex items-center flex-1 relative" style={{ marginTop: -50 }}>
+                    <div className="journey-link hidden lg:flex items-center flex-1 relative" style={{ marginTop: -50 }}>
                       <div className="h-px bg-gradient-to-r from-gray-600 to-gray-500 w-full"></div>
                       <svg className="w-4 h-4 text-gray-500 absolute right-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
