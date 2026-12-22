@@ -894,18 +894,20 @@ export default function App() {
 
       {/* ─── STRATEGIC SESSION ─── */}
       <section id="strategy" className={`scroll-mt-16 md:scroll-mt-10 ${SECTION_PAD} bg-[#050505] text-white`}>
-        <Decor variant="arcs" />
-        <Decor variant="glow" />
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-30">
+          <Decor variant="arcs" />
+          <Decor variant="glow" />
+        </div>
         <div className={WRAP}>
           <EyebrowDark>Первый шаг</EyebrowDark>
-          <p className="text-xl sm:text-2xl text-gray-400 mb-4">На встрече я разберу, где вы теряете клиентов и что стоит изменить в первую очередь.</p>
+          <p className="text-xl sm:text-2xl text-white mb-4">На встрече я разберу, где вы теряете клиентов и что стоит изменить в первую очередь.</p>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-7 sm:mb-10">
             Стратегическая консультация
           </h2>
 
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-14">
             <div>
-              <p className="text-base sm:text-lg text-gray-400 mb-6">За 1,5 часа я разберу с вами четыре вопроса.</p>
+              <p className="text-base sm:text-lg text-gray-200 mb-6">За 1,5 часа я разберу с вами четыре вопроса.</p>
               <div className="space-y-4">
                 {[
                   "Как сейчас устроен ваш маркетинг?",
@@ -926,14 +928,14 @@ export default function App() {
             </div>
             <div className="glass rounded-[2rem] p-8">
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                К концу встречи я составлю план действий. Вы сможете выполнить его со своей командой или продолжить работу со мной.
+                К концу встречи я составлю план действий. Объясню, какие задачи стоит решить сначала и как они повлияют на продажи. Вы сможете выполнить его со своей командой или продолжить работу со мной.
               </p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
             <div>
-              <p className="text-base text-gray-500 uppercase tracking-[0.12em] font-medium mb-1">Стоимость</p>
+              <p className="text-base text-gray-300 uppercase tracking-[0.12em] font-medium mb-1">Стоимость</p>
               <p className="text-lime-400 text-4xl font-bold">15 000 ₽</p>
             </div>
             <BtnLime href={strategicLink} className="px-8 py-4 text-base sm:text-lg font-bold w-full sm:w-auto">
