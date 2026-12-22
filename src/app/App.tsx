@@ -141,8 +141,8 @@ export default function App() {
       {/* ─── HERO ─── */}
       <section className="relative min-h-screen flex items-end justify-start px-6 sm:px-10 lg:px-16 bg-[#050505] text-white overflow-hidden grain">
         <Decor variant="glow" />
-        <div className={`relative z-10 ${WRAP} w-full pt-8 lg:pt-40 pb-12`}>
-          <div aria-hidden className="relative mx-auto mb-8 w-full max-w-[340px] aspect-square [container-type:inline-size] pointer-events-none lg:absolute lg:-right-10 lg:top-[10%] lg:w-[min(460px,calc(100vw-780px))] lg:max-w-none">
+        <div className={`relative z-10 ${WRAP} w-full flex flex-col lg:block pt-8 lg:pt-40 pb-12`}>
+          <div aria-hidden className="relative order-last mx-auto mt-6 lg:mt-0 w-full max-w-[280px] aspect-square [container-type:inline-size] pointer-events-none lg:absolute lg:-right-10 lg:top-[10%] lg:w-[min(460px,calc(100vw-780px))] lg:max-w-none">
             <div className="ring-lime inset-0 opacity-80" />
             <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "8%", top: "6%", transform: "rotate(-8deg)" }}>CAC</span>
             <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "52%", top: "2%", transform: "rotate(6deg)" }}>ROMI</span>
@@ -154,25 +154,25 @@ export default function App() {
             <span className="absolute bg-lime-400 text-black rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "20%", top: "70%", transform: "rotate(-5deg)" }}>SEO</span>
             <span className="absolute glass bg-black/60 text-white rounded-full px-[3.478cqw] py-[1.304cqw] text-[length:3.478cqw] leading-normal font-semibold" style={{ position: "absolute", left: "48%", top: "76%", transform: "rotate(6deg)" }}>аналитика</span>
           </div>
-          <div className="flex items-center gap-3 mb-8">
+          <div className="flex items-center gap-3 mb-5 lg:mb-8">
                   <h1 className="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-gray-400 max-w-3xl lg:max-w-[660px] min-[1360px]:max-w-3xl">Внешний директор по маркетингу</h1>
           </div>
 
-          <p className="text-4xl sm:text-6xl lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
+          <p className="text-[min(9vw,54px)] sm:text-[min(8.4vw,60px)] lg:text-[clamp(60px,5.3vw,72px)] min-[1360px]:text-7xl font-bold leading-[1.05] tracking-tight text-white mb-0">
             <span className="block">Помогаю продавать</span>
             <span className="block">сложные продукты</span>
             <span className="block text-lime-400">с длинным циклом</span>
             <span className="block">сделки</span>
           </p>
 
-          <div className="my-10 sm:my-12 border-t border-white/15 w-full"></div>
+          <div className="my-5 lg:my-12 border-t border-white/15 w-full"></div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end gap-10 lg:gap-20">
-            <p className="text-lg sm:text-xl text-gray-400 leading-relaxed flex-1">
+          <div className="flex flex-col lg:flex-row lg:items-end gap-5 lg:gap-20">
+            <p className="text-base sm:text-xl text-gray-400 leading-relaxed flex-1">
               Беру на себя управление командой и подрядчиками. Разбираюсь, какие каналы приводят клиентов, на каком этапе теряются заявки и как распределить рекламный бюджет.
             </p>
             <div className="flex flex-col gap-3 flex-shrink-0">
-              <BtnLime href={telegramLink} className="px-8 py-4 text-base sm:text-lg">
+              <BtnLime href={telegramLink} className="px-3 sm:px-8 py-4 text-base sm:text-lg text-center">
                 Записаться на консультацию
               </BtnLime>
               <p className="text-sm text-gray-400 text-center">Первая встреча длится 30 минут</p>
@@ -344,11 +344,11 @@ export default function App() {
 
           {/* Customer Journey */}
           <div className="mb-8 sm:mb-10 pb-2">
-            <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-start lg:gap-0 w-full">
+            <div className="flex flex-wrap justify-center items-start gap-y-5 lg:flex-nowrap w-full">
               {journeySteps.map((step, i) => (
-                <div key={i} className={`flex items-center ${i < journeySteps.length - 1 ? "lg:flex-1" : ""}`}>
-                  <div className="flex flex-col items-center flex-shrink-0" style={{ width: 148 }}>
-                    <div className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-base flex-shrink-0 mb-4 ${
+                <div key={i} className={`flex items-center w-1/2 min-[420px]:w-1/3 md:w-1/5 lg:w-auto ${i < journeySteps.length - 1 ? "lg:flex-1" : ""}`}>
+                  <div className="flex flex-col items-center shrink-0 w-full lg:w-[148px]">
+                    <div className={`w-10 h-10 lg:w-14 lg:h-14 rounded-full flex items-center justify-center font-bold text-base shrink-0 mb-2 lg:mb-4 ${
                       i === 0
                         ? "bg-white text-black"
                         : i === journeySteps.length - 1
@@ -357,8 +357,8 @@ export default function App() {
                     }`}>
                       {i === 0 ? "A" : i === journeySteps.length - 1 ? "B" : String(i)}
                     </div>
-                    <p className="text-base font-semibold text-white text-center leading-tight mb-1">{step.label}</p>
-                    <p className="text-sm text-gray-400 text-center leading-snug px-1">{step.sub}</p>
+                    <p className="text-sm sm:text-base font-semibold text-white text-center leading-tight mb-1 text-balance">{step.label}</p>
+                    <p className="text-[13px] sm:text-sm text-gray-400 text-center leading-snug px-1 text-balance">{step.sub}</p>
                   </div>
                   {i < journeySteps.length - 1 && (
                     <div className="hidden lg:flex items-center flex-1 relative" style={{ marginTop: -50 }}>
@@ -398,8 +398,8 @@ export default function App() {
                 "Разбираю с командой отклонения от плана",
               ].map((item, i) => (
                 <li key={item} className="flex items-start sm:flex-col gap-3 rounded-2xl bg-white/5 border border-white/10 p-4">
-                  <span aria-hidden="true" className="font-mono text-sm text-lime-400">{String(i + 1).padStart(2, "0")}</span>
-                  <span lang="ru" className="text-base leading-snug text-gray-200 hyphens-auto">{item}</span>
+                  <span aria-hidden="true" className="font-mono text-sm text-lime-400 shrink-0 whitespace-nowrap w-[2ch]">{String(i + 1).padStart(2, "0")}</span>
+                  <span lang="ru" className="text-base leading-snug text-gray-200 min-w-0 text-pretty hyphens-none">{item}</span>
                 </li>
               ))}
             </ol>
@@ -886,7 +886,8 @@ export default function App() {
               </svg>
               Написать в Telegram
             </BtnLime>
-            <p className="text-gray-500 text-sm">&copy; 2024 Евгений Дроздовский</p>
+            <p className="text-gray-400 text-sm">&copy; 2024 Евгений Дроздовский</p>
+            <p className="text-gray-400 text-sm sm:text-right text-pretty">&copy; Все права защищены. 2026 ИП Дроздовский. <span className="whitespace-nowrap">ИНН 772670999755</span></p>
           </div>
         </div>
       </footer>
