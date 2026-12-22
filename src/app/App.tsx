@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
 import exampleImage from 'figma:asset/8612abf24941998004b1982e52ef3ce3e1d7c96e.png';
 import demisGroupLogo from 'figma:asset/9ef30cbbb36527171096a315b3d8fa3debe92fe4.png';
@@ -113,22 +113,58 @@ const journeySteps = [
 ];
 
 function ScrollMenu() {
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (e: Event) => {
+      if (!menu.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const close = () => setOpen(false);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    window.addEventListener("resize", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      window.removeEventListener("resize", close);
+    };
+  }, [open]);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 120);
+    const update = () => {
+      setVisible(window.scrollY > 120);
+      if (window.scrollY <= 120) setOpen(false);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
-    <nav aria-label="Разделы сайта" className={`fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-max p-2 flex flex-col md:flex-row items-stretch md:items-center gap-1 md:gap-5 rounded-3xl md:rounded-full border border-white/15 bg-neutral-950/95 backdrop-blur-xl shadow-xl motion-safe:transition-transform duration-300 ${visible ? "translate-y-0" : "invisible -translate-y-[150%]"}`}>
-      <div className="flex items-center justify-evenly md:gap-3 md:pl-3 text-sm font-medium">
-        <a className="px-2 py-2 hover:text-lime-400" href="#specialization">Специализация</a>
-        <a className="px-2 py-2 hover:text-lime-400" href="#services">Услуги</a>
-        <a className="px-2 py-2 hover:text-lime-400" href="#cases">Кейсы</a>
+    <nav ref={menu} aria-label="Разделы сайта"
+      onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      className={`fixed top-2 md:top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1rem)] max-w-[390px] md:max-w-max p-1 md:p-2 flex items-center gap-1 md:gap-5 rounded-full border border-white/15 bg-neutral-950/95 backdrop-blur-xl shadow-xl motion-safe:transition-transform duration-300 ${visible ? "translate-y-0" : "invisible -translate-y-[150%]"}`}>
+      <button ref={toggle} type="button" aria-expanded={open} aria-controls="section-links"
+        aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen(!open)}
+        className="md:hidden shrink-0 flex items-center justify-center rounded-full w-11 h-11 text-white">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d={open ? "M5 5L19 19M19 5L5 19" : "M3 5H21M3 12H21M3 19H21"} />
+        </svg>
+      </button>
+      <div id="section-links" onClick={() => setOpen(false)}
+        className={`${open ? "flex" : "hidden"} absolute top-full mt-2 left-0 flex-col p-2 rounded-2xl bg-neutral-950 border border-white/15 shadow-xl md:static md:mt-0 md:flex md:flex-row md:items-center md:gap-3 md:border-0 md:bg-transparent md:shadow-none md:p-0 md:pl-3 text-sm font-medium`}>
+        <a className="px-4 py-3 md:p-2 hover:text-lime-400" href="#specialization">Специализация</a>
+        <a className="px-4 py-3 md:p-2 hover:text-lime-400" href="#services">Услуги</a>
+        <a className="px-4 py-3 md:p-2 hover:text-lime-400" href="#cases">Кейсы</a>
       </div>
-      <a href="#strategy" className="rounded-full bg-lime-400 hover:bg-lime-300 text-black font-semibold text-center text-sm px-3 md:px-5 py-3">Записаться на стратегический разбор</a>
+      <a href="#strategy" onClick={() => setOpen(false)} className="flex items-center justify-center flex-1 md:flex-none min-h-11 rounded-full bg-lime-400 hover:bg-lime-300 text-black font-semibold text-center text-[13px] min-[390px]:text-sm px-2 md:px-5 leading-tight md:py-3">Записаться на стратегический разбор</a>
     </nav>
   );
 }
@@ -886,7 +922,6 @@ export default function App() {
               </svg>
               Написать в Telegram
             </BtnLime>
-            <p className="text-gray-400 text-sm">&copy; 2024 Евгений Дроздовский</p>
             <p className="text-gray-400 text-sm sm:text-right text-pretty">&copy; Все права защищены. 2026 ИП Дроздовский. <span className="whitespace-nowrap">ИНН 772670999755</span></p>
           </div>
         </div>
