@@ -582,6 +582,10 @@ export default function App() {
                 title: "MRIYA LIFE - Международный Форум Активного Долголетия",
                 link: "https://buildin.ai/share/dfc29daa-c73e-4f07-a1f4-29f9be275445?code=ETH9QT",
               },
+              {
+                title: "Образовательная платформа. Как построить маркетинговую систему там, где её никогда не было",
+                link: "https://buildin.ai/share/542da00c-58ed-4409-8ae9-32e543c0d0bb",
+              },
             ].map((item, i) => (
               <div key={i} className="group glass rounded-[2rem] p-8 sm:p-10">
                 <span className="text-sm text-gray-500 font-mono">{String(i + 1).padStart(2, "0")}</span>
